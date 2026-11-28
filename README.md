@@ -14,20 +14,34 @@ Works with **Google Chrome** (also Edge and Brave) on **Windows and macOS**, on 
 
 ---
 
+## Requirements
+
+| | Needed |
+|---|---|
+| Browser | Google Chrome (also Edge or Brave) |
+| Windows | Windows 10 (22H2) or 11, any processor from the last ~10 years (AVX2) |
+| Mac | macOS 14 Sonoma or newer; Apple M1 or newer is fast, Intel Macs are slower |
+| Memory | 16 GB recommended; with 8 GB use the small model (see step 2) |
+| Disk | About 2 GB free |
+
+Can't run the local AI (older Mac, locked-down work laptop, Chromebook)? The extension still works with pattern rules only, which catch about half of sensitive prompts instead of over 90%. Note: the 96% result was measured with the 3B model; the small 1B model is faster but less accurate.
+
+---
+
 ## Install (about 10 minutes)
 
 ### Step 1: Download this project
 
-On this GitHub page click the green **Code** button, then **Download ZIP**. Unzip it somewhere easy to find, for example your Documents folder. You should end up with a folder called `safe-to-paste` (or `safe-to-paste-main`).
+Go to **[github.com/bmprateek/Safe-to-Paste](https://github.com/bmprateek/Safe-to-Paste)**, click the green **Code** button, then **Download ZIP**. Unzip it somewhere easy to find, for example your Documents folder. You should end up with a folder called `Safe-to-Paste-main`.
 
-(Or, if you use git: `git clone https://github.com/chiraanth/safe-to-paste.git`)
+(Or, if you use git: `git clone https://github.com/bmprateek/Safe-to-Paste.git`, which gives you a folder called `Safe-to-Paste`.)
 
 ### Step 2: Set up the local AI (Ollama)
 
 This installs Ollama if needed, allows the extension to talk to it, and downloads the model (about 2 GB).
 
 **Windows**
-1. Open the unzipped `safe-to-paste` folder in File Explorer.
+1. Open the unzipped `Safe-to-Paste-main` folder in File Explorer.
 2. Click the address bar, type `powershell` and press Enter. A PowerShell window opens in that folder.
 3. Paste this and press Enter:
    ```
@@ -38,7 +52,7 @@ This installs Ollama if needed, allows the extension to talk to it, and download
 **macOS**
 1. If you don't have Ollama yet: download it from [ollama.com/download](https://ollama.com/download/mac), drag it into Applications, and open it once.
 2. Open **Terminal** (press Cmd+Space, type `Terminal`, press Enter).
-3. Type `cd ` (with a space), drag the unzipped `safe-to-paste` folder into the Terminal window, and press Enter.
+3. Type `cd ` (with a space), drag the unzipped `Safe-to-Paste-main` folder into the Terminal window, and press Enter.
 4. Paste this and press Enter:
    ```
    bash setup/setup-mac.sh
@@ -55,7 +69,7 @@ This installs Ollama if needed, allows the extension to talk to it, and download
 1. In Chrome, go to `chrome://extensions`
 2. Turn on **Developer mode** (switch at the top right)
 3. Click **Load unpacked**
-4. Select the **`extension`** folder inside `safe-to-paste` (not the main folder)
+4. Select the **`extension`** folder inside `Safe-to-Paste-main` (not the main folder itself)
 5. Click the puzzle piece icon in Chrome's toolbar and **pin** Safe to Paste
 
 ### Step 4: Check it's connected

@@ -67,7 +67,7 @@ Write one realistic message you might send at work or school that contains somet
 
 ## Part B: Rate some AI answers (about 10 minutes)
 
-Open `results/usefulness_kit.html` from the project folder in Chrome (double-click it). Read each request and rate two AI answers from 1 to 5. Click **I'm done** at the bottom and copy the text it shows.
+Open `results/usefulness_kit.html` from the `Safe-to-Paste-main` folder in Chrome (double-click it). Read each request and rate two AI answers from 1 to 5. Click **I'm done** at the bottom and copy the text it shows.
 
 ---
 
