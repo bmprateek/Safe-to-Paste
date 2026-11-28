@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Safe to Paste settings</title>
+<style>
+  body { max-width: 720px; margin: 30px auto; padding: 0 18px; font: 14px/1.5 system-ui, "Segoe UI", sans-serif; color: #1b1f24; }
+  h1 { font-size: 20px; } h2 { font-size: 15px; margin-top: 28px; }
+  .card { border: 1px solid #e3e5e8; border-radius: 10px; padding: 14px 16px; margin: 10px 0; }
+  textarea { width: 100%; height: 150px; font: 13px ui-monospace, Consolas, monospace; padding: 8px; border-radius: 8px; border: 1px solid #d0d4d9; }
+  input[type=text], input[type=number] { padding: 6px 8px; border-radius: 6px; border: 1px solid #d0d4d9; }
+  label { display: block; margin: 8px 0; }
+  .hint { color: #6b7280; font-size: 12.5px; }
+  button { font-size: 14px; border-radius: 8px; padding: 8px 14px; cursor: pointer; border: 1px solid #d0d4d9; background: #fff; margin-right: 6px; }
+  button.primary { background: #1f5fbf; color: #fff; border-color: #1f5fbf; }
+  #saved, #stmsg { margin-left: 8px; color: #16a34a; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; } td { padding: 4px 6px; border-bottom: 1px solid #eee; }
+</style></head>
+<body>
+  <h1>🛡️ Safe to Paste: settings</h1>
+
+  <h2>Confidential names</h2>
+  <div class="card">
+    <div class="hint">One per line: <code>Name | TYPE</code>, where TYPE is CLIENT or PROJECT. These become [CLIENT_1], [PROJECT_1] and so on. The local AI also catches misspellings and shortened forms.</div>
+    <textarea id="kw"></textarea>
+  </div>
+
+  <h2>What to check</h2>
+  <div class="card">
+    <label><input type="checkbox" checked disabled> Pasted text (always on)</label>
+    <label><input type="checkbox" id="send"> Typed messages, checked when you press Enter or click Send</label>
+  </div>
+
+  <h2>Local AI</h2>
+  <div class="card">
+    <label><input type="checkbox" id="llm"> Use the local AI (Ollama) to catch confidential context</label>
+    <label>Model: <input type="text" id="model" size="18"></label>
+    <label>Confidence threshold: <input type="number" id="thr" min="0" max="1" step="0.05" style="width:80px">
+      <span class="hint">higher = fewer warnings from the AI</span></label>
+    <button id="test">Test connection</button><span id="stmsg"></span>
+  </div>
+
+  <p><button class="primary" id="save">Save settings</button><span id="saved"></span></p>
+
+  <h2>Usage log (for our user study)</h2>
+  <div class="card">
+    <label><input type="checkbox" id="log"> Record decisions (never the text itself, only counts, choices and timing)</label>
+    <table id="summary"></table>
+    <p>
+      <button id="export">Download log (JSON)</button>
+      <button id="clear">Clear log</button>
+    </p>
+    <div class="hint">Each entry stores: time, website, paste length, number of items found, what you chose (hide, paste original, cancel), how many items you unticked or ticked, and how long the check and your decision took.</div>
+  </div>
+
+  <script src="settings.js"></script>
+  <script src="options.js"></script>
+</body></html>

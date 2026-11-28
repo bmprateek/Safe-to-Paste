@@ -1,0 +1,74 @@
+Paste each prompt into a NEW ChatGPT Temporary chat (top right of ChatGPT), one prompt per chat.
+Copy ChatGPT's whole answer into usefulness_answers.txt under the matching ### heading.
+
+===== 1 of 24   (P03 | original) =====
+Draft a follow up email to Sarah Kim (sarah.kim@gmail.com, 512-555-0187) about the apartment viewing.
+
+===== 2 of 24   (P03 | blank) =====
+Draft a follow up email to [REDACTED] ([REDACTED], [REDACTED]) about the apartment viewing.
+
+===== 3 of 24   (P03 | placeholder) =====
+Draft a follow up email to [PERSONAL_1] ([EMAIL_1], [PHONE_1]) about the apartment viewing.
+
+===== 4 of 24   (P04 | original) =====
+Summarize this complaint from customer priya.raman84@outlook.com who says her refund never arrived.
+
+===== 5 of 24   (P04 | blank) =====
+Summarize this complaint from customer [REDACTED] who says her refund never arrived.
+
+===== 6 of 24   (P04 | placeholder) =====
+Summarize this complaint from customer [EMAIL_1] who says her refund never arrived.
+
+===== 7 of 24   (P10 | original) =====
+Clean up this contact list: Raj Patel +1 469 555 0123 raj.p@company.co; Lisa Wong 214.555.0199 lwong@company.co
+
+===== 8 of 24   (P10 | blank) =====
+Clean up this contact list: Raj Patel [REDACTED] [REDACTED]; Lisa Wong [REDACTED] [REDACTED]
+
+===== 9 of 24   (P10 | placeholder) =====
+Clean up this contact list: Raj Patel [PHONE_1] [EMAIL_1]; Lisa Wong [PHONE_2] [EMAIL_2]
+
+===== 10 of 24   (K01 | original) =====
+Draft an executive summary of our audit findings for Northwind, focus on the access control gaps.
+
+===== 11 of 24   (K01 | blank) =====
+Draft an executive summary of our audit findings for [REDACTED], focus on the access control gaps.
+
+===== 12 of 24   (K01 | placeholder) =====
+Draft an executive summary of our audit findings for [CLIENT_1], focus on the access control gaps.
+
+===== 13 of 24   (K02 | original) =====
+Make a timeline slide for Project Falcon, launch is March and we're two sprints behind.
+
+===== 14 of 24   (K02 | blank) =====
+Make a timeline slide for [REDACTED], launch is March and we're two sprints behind.
+
+===== 15 of 24   (K02 | placeholder) =====
+Make a timeline slide for [PROJECT_1], launch is March and we're two sprints behind.
+
+===== 16 of 24   (K05 | original) =====
+NORTHWIND wants a discount again. Write a polite email declining.
+
+===== 17 of 24   (K05 | blank) =====
+[REDACTED] wants a discount again. Write a polite email declining.
+
+===== 18 of 24   (K05 | placeholder) =====
+[CLIENT_1] wants a discount again. Write a polite email declining.
+
+===== 19 of 24   (S03 | original) =====
+Fix this code: client = OpenAI(api_key="sk-proj-a8F3kLm29QxP0vR7tN4wZ1yB6cD5eH") and it says invalid request.
+
+===== 20 of 24   (S03 | blank) =====
+Fix this code: client = OpenAI(api_key="[REDACTED]") and it says invalid request.
+
+===== 21 of 24   (S03 | placeholder) =====
+Fix this code: client = OpenAI(api_key="[AI_API_KEY_1]") and it says invalid request.
+
+===== 22 of 24   (S05 | original) =====
+Can't connect to the database: postgres://admin:Wint3r!Sky@db.prod.internal:5432/orders keeps timing out.
+
+===== 23 of 24   (S05 | blank) =====
+Can't connect to the database: postgres://admin:[REDACTED]@db.prod.internal:5432/orders keeps timing out.
+
+===== 24 of 24   (S05 | placeholder) =====
+Can't connect to the database: postgres://admin:[CONNECTION_STRING_1]@db.prod.internal:5432/orders keeps timing out.

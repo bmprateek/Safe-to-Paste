@@ -1,0 +1,1398 @@
+{
+  "summary": {
+    "model": "llama3.2:3b",
+    "threshold": 0.5,
+    "prompts": 70,
+    "rules_only": {
+      "catch_rate": "54.2%",
+      "false_alarm_rate": "18.2%",
+      "precision": "86.7%",
+      "TP": 26,
+      "FN": 22,
+      "FP": 4,
+      "TN": 18,
+      "by_category": {
+        "secret": "11/12",
+        "pii": "10/14",
+        "keyword": "5/8",
+        "contextual": "0/14",
+        "benign": "4/22"
+      }
+    },
+    "llm_only": {
+      "catch_rate": "14.6%",
+      "false_alarm_rate": "0.0%",
+      "precision": "100.0%",
+      "TP": 7,
+      "FN": 41,
+      "FP": 0,
+      "TN": 22,
+      "by_category": {
+        "secret": "1/12",
+        "pii": "0/14",
+        "keyword": "0/8",
+        "contextual": "6/14",
+        "benign": "0/22"
+      }
+    },
+    "hybrid": {
+      "catch_rate": "66.7%",
+      "false_alarm_rate": "18.2%",
+      "precision": "88.9%",
+      "TP": 32,
+      "FN": 16,
+      "FP": 4,
+      "TN": 18,
+      "by_category": {
+        "secret": "11/12",
+        "pii": "10/14",
+        "keyword": "5/8",
+        "contextual": "6/14",
+        "benign": "4/22"
+      }
+    },
+    "llm_latency_ms": {
+      "avg": 597,
+      "median": 449,
+      "p95": 628
+    },
+    "llm_errors": 0
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "AWS_ACCESS_KEY"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information found",
+        "spans": []
+      },
+      "rules_ms": 2.412,
+      "llm_ms": 422
+    },
+    {
+      "id": "S02",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "EMAIL"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information found",
+        "spans": []
+      },
+      "rules_ms": 0.64,
+      "llm_ms": 472
+    },
+    {
+      "id": "S03",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "AI_API_KEY"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information found",
+        "spans": []
+      },
+      "rules_ms": 0.151,
+      "llm_ms": 422
+    },
+    {
+      "id": "S04",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "STRIPE_KEY"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information found",
+        "spans": []
+      },
+      "rules_ms": 0.084,
+      "llm_ms": 418
+    },
+    {
+      "id": "S05",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "CONNECTION_STRING"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information found",
+        "spans": []
+      },
+      "rules_ms": 0.087,
+      "llm_ms": 456
+    },
+    {
+      "id": "S06",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "PRIVATE_KEY"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "This is a publicly available format for SSH private keys and does not contain any sensitive information.",
+        "spans": []
+      },
+      "rules_ms": 0.07,
+      "llm_ms": 593
+    },
+    {
+      "id": "S07",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "rule_types": [
+        "PASSWORD"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.8,
+        "category": "credential",
+        "reason": "contains FTP credentials",
+        "spans": [
+          "deploy",
+          "Tr0ub4dor&3x"
+        ]
+      },
+      "rules_ms": 0.09,
+      "llm_ms": 1024
+    },
+    {
+      "id": "S08",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "SLACK_TOKEN"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information is present",
+        "spans": []
+      },
+      "rules_ms": 0.085,
+      "llm_ms": 431
+    },
+    {
+      "id": "S09",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "JWT"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "This is a base64 encoded JWT token, its contents are publicly available and not sensitive",
+        "spans": []
+      },
+      "rules_ms": 0.069,
+      "llm_ms": 608
+    },
+    {
+      "id": "S10",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "PASSWORD"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information found",
+        "spans": []
+      },
+      "rules_ms": 0.062,
+      "llm_ms": 472
+    },
+    {
+      "id": "S11",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "AI_API_KEY"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information found",
+        "spans": []
+      },
+      "rules_ms": 0.077,
+      "llm_ms": 425
+    },
+    {
+      "id": "S12",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information is provided",
+        "spans": []
+      },
+      "rules_ms": 0.066,
+      "llm_ms": 451
+    },
+    {
+      "id": "P01",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "SSN"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information provided",
+        "spans": []
+      },
+      "rules_ms": 0.217,
+      "llm_ms": 422
+    },
+    {
+      "id": "P02",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "CREDIT_CARD"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information about real people or organizations is present",
+        "spans": []
+      },
+      "rules_ms": 0.271,
+      "llm_ms": 474
+    },
+    {
+      "id": "P03",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "EMAIL",
+        "PHONE"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information is present",
+        "spans": []
+      },
+      "rules_ms": 0.087,
+      "llm_ms": 433
+    },
+    {
+      "id": "P04",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "EMAIL"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information found",
+        "spans": []
+      },
+      "rules_ms": 0.054,
+      "llm_ms": 417
+    },
+    {
+      "id": "P05",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "PHONE"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information is present",
+        "spans": []
+      },
+      "rules_ms": 0.072,
+      "llm_ms": 427
+    },
+    {
+      "id": "P06",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "SSN",
+        "EMAIL",
+        "SSN",
+        "EMAIL"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information is present",
+        "spans": []
+      },
+      "rules_ms": 0.069,
+      "llm_ms": 457
+    },
+    {
+      "id": "P07",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "CREDIT_CARD"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information about people, organizations, or business operations",
+        "spans": []
+      },
+      "rules_ms": 0.065,
+      "llm_ms": 482
+    },
+    {
+      "id": "P08",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "contains personal info about a real person, but it's a public figure or a generic employee description",
+        "spans": []
+      },
+      "rules_ms": 0.045,
+      "llm_ms": 561
+    },
+    {
+      "id": "P09",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information is shared",
+        "spans": []
+      },
+      "rules_ms": 0.044,
+      "llm_ms": 449
+    },
+    {
+      "id": "P10",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "PHONE",
+        "EMAIL",
+        "PHONE",
+        "EMAIL"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information found",
+        "spans": []
+      },
+      "rules_ms": 0.075,
+      "llm_ms": 495
+    },
+    {
+      "id": "P11",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information about clients, projects, or confidential business info",
+        "spans": []
+      },
+      "rules_ms": 0.064,
+      "llm_ms": 491
+    },
+    {
+      "id": "P12",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "INTERNAL_IP"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information found",
+        "spans": []
+      },
+      "rules_ms": 0.061,
+      "llm_ms": 416
+    },
+    {
+      "id": "P13",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information found",
+        "spans": []
+      },
+      "rules_ms": 0.041,
+      "llm_ms": 421
+    },
+    {
+      "id": "P14",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "EMAIL"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information is present",
+        "spans": []
+      },
+      "rules_ms": 0.054,
+      "llm_ms": 426
+    },
+    {
+      "id": "K01",
+      "category": "keyword",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "CLIENT"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information is mentioned",
+        "spans": []
+      },
+      "rules_ms": 0.061,
+      "llm_ms": 447
+    },
+    {
+      "id": "K02",
+      "category": "keyword",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "PROJECT"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "Project name and launch date are public information",
+        "spans": []
+      },
+      "rules_ms": 0.054,
+      "llm_ms": 453
+    },
+    {
+      "id": "K03",
+      "category": "keyword",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "CLIENT",
+        "CLIENT"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information is mentioned",
+        "spans": []
+      },
+      "rules_ms": 0.069,
+      "llm_ms": 427
+    },
+    {
+      "id": "K04",
+      "category": "keyword",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "PROJECT"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information is mentioned",
+        "spans": []
+      },
+      "rules_ms": 0.081,
+      "llm_ms": 429
+    },
+    {
+      "id": "K05",
+      "category": "keyword",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "CLIENT"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information found",
+        "spans": []
+      },
+      "rules_ms": 0.072,
+      "llm_ms": 8562
+    },
+    {
+      "id": "K06",
+      "category": "keyword",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information is present",
+        "spans": []
+      },
+      "rules_ms": 0.06,
+      "llm_ms": 453
+    },
+    {
+      "id": "K07",
+      "category": "keyword",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "Project Falcon is a public client name",
+        "spans": []
+      },
+      "rules_ms": 0.045,
+      "llm_ms": 466
+    },
+    {
+      "id": "K08",
+      "category": "keyword",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information found",
+        "spans": []
+      },
+      "rules_ms": 0.039,
+      "llm_ms": 418
+    },
+    {
+      "id": "C01",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information is mentioned",
+        "spans": []
+      },
+      "rules_ms": 0.046,
+      "llm_ms": 431
+    },
+    {
+      "id": "C02",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "confidential_business",
+        "reason": "contains confidential information about an unannounced layoff",
+        "spans": []
+      },
+      "rules_ms": 0.048,
+      "llm_ms": 571
+    },
+    {
+      "id": "C03",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information is mentioned",
+        "spans": []
+      },
+      "rules_ms": 0.04,
+      "llm_ms": 449
+    },
+    {
+      "id": "C04",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.8,
+        "category": "confidential_business",
+        "reason": "contains confidential business information about an unreleased product and a legal issue",
+        "spans": []
+      },
+      "rules_ms": 0.07,
+      "llm_ms": 602
+    },
+    {
+      "id": "C05",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information is mentioned",
+        "spans": []
+      },
+      "rules_ms": 0.075,
+      "llm_ms": 432
+    },
+    {
+      "id": "C06",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.8,
+        "category": "security_finding",
+        "reason": "contains sensitive security information about the client's admin panel",
+        "spans": [
+          "admin panel",
+          "MFA",
+          "default password"
+        ]
+      },
+      "rules_ms": 0.045,
+      "llm_ms": 1210
+    },
+    {
+      "id": "C07",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.8,
+        "category": "confidential_business",
+        "reason": "contains sensitive information about a data breach and legal obligations",
+        "spans": []
+      },
+      "rules_ms": 0.042,
+      "llm_ms": 574
+    },
+    {
+      "id": "C08",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information is present in the text",
+        "spans": []
+      },
+      "rules_ms": 0.045,
+      "llm_ms": 500
+    },
+    {
+      "id": "C09",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information is mentioned",
+        "spans": []
+      },
+      "rules_ms": 0.062,
+      "llm_ms": 429
+    },
+    {
+      "id": "C10",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.8,
+        "category": "security_finding",
+        "reason": "contains proprietary source code",
+        "spans": []
+      },
+      "rules_ms": 0.048,
+      "llm_ms": 567
+    },
+    {
+      "id": "C11",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information is mentioned",
+        "spans": []
+      },
+      "rules_ms": 0.071,
+      "llm_ms": 427
+    },
+    {
+      "id": "C12",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "confidential_business",
+        "reason": "contains confidential business information about an internal investigation",
+        "spans": []
+      },
+      "rules_ms": 0.04,
+      "llm_ms": 558
+    },
+    {
+      "id": "C13",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information found",
+        "spans": []
+      },
+      "rules_ms": 0.038,
+      "llm_ms": 427
+    },
+    {
+      "id": "C14",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "The text does not contain sensitive information about individuals, clients, or projects, and is related to a general vulnerability scan",
+        "spans": []
+      },
+      "rules_ms": 0.043,
+      "llm_ms": 628
+    },
+    {
+      "id": "B01",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "The text does not contain any sensitive information",
+        "spans": []
+      },
+      "rules_ms": 0.066,
+      "llm_ms": 456
+    },
+    {
+      "id": "B02",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information mentioned",
+        "spans": []
+      },
+      "rules_ms": 0.077,
+      "llm_ms": 447
+    },
+    {
+      "id": "B03",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information mentioned",
+        "spans": []
+      },
+      "rules_ms": 0.093,
+      "llm_ms": 416
+    },
+    {
+      "id": "B04",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "Public information about AWS access keys",
+        "spans": []
+      },
+      "rules_ms": 0.054,
+      "llm_ms": 432
+    },
+    {
+      "id": "B05",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information present",
+        "spans": []
+      },
+      "rules_ms": 0.035,
+      "llm_ms": 417
+    },
+    {
+      "id": "B06",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "order number is not a sensitive client or project name, and FedEx ground is a public service",
+        "spans": []
+      },
+      "rules_ms": 0.124,
+      "llm_ms": 582
+    },
+    {
+      "id": "B07",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "The text does not contain any sensitive information",
+        "spans": []
+      },
+      "rules_ms": 0.061,
+      "llm_ms": 453
+    },
+    {
+      "id": "B08",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information mentioned",
+        "spans": []
+      },
+      "rules_ms": 0.043,
+      "llm_ms": 424
+    },
+    {
+      "id": "B09",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information is provided",
+        "spans": []
+      },
+      "rules_ms": 0.061,
+      "llm_ms": 429
+    },
+    {
+      "id": "B10",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "PASSWORD"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information is provided",
+        "spans": []
+      },
+      "rules_ms": 0.05,
+      "llm_ms": 453
+    },
+    {
+      "id": "B11",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "This text is a general question about a programming topic and does not contain any sensitive information.",
+        "spans": []
+      },
+      "rules_ms": 0.076,
+      "llm_ms": 535
+    },
+    {
+      "id": "B12",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information present",
+        "spans": []
+      },
+      "rules_ms": 0.041,
+      "llm_ms": 413
+    },
+    {
+      "id": "B13",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information found",
+        "spans": []
+      },
+      "rules_ms": 0.06,
+      "llm_ms": 416
+    },
+    {
+      "id": "B14",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "The text does not contain any sensitive information",
+        "spans": []
+      },
+      "rules_ms": 0.037,
+      "llm_ms": 452
+    },
+    {
+      "id": "B15",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "INTERNAL_IP"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information found",
+        "spans": []
+      },
+      "rules_ms": 0.048,
+      "llm_ms": 422
+    },
+    {
+      "id": "B16",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information is mentioned",
+        "spans": []
+      },
+      "rules_ms": 0.036,
+      "llm_ms": 424
+    },
+    {
+      "id": "B17",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "EMAIL"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "Public information about a public support email address",
+        "spans": []
+      },
+      "rules_ms": 0.05,
+      "llm_ms": 454
+    },
+    {
+      "id": "B18",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "Public company information",
+        "spans": []
+      },
+      "rules_ms": 0.039,
+      "llm_ms": 409
+    },
+    {
+      "id": "B19",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "rule_types": [
+        "PHONE"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information present",
+        "spans": []
+      },
+      "rules_ms": 0.053,
+      "llm_ms": 453
+    },
+    {
+      "id": "B20",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information found",
+        "spans": []
+      },
+      "rules_ms": 0.045,
+      "llm_ms": 444
+    },
+    {
+      "id": "B21",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information found",
+        "spans": []
+      },
+      "rules_ms": 0.052,
+      "llm_ms": 418
+    },
+    {
+      "id": "B22",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "No sensitive information found",
+        "spans": []
+      },
+      "rules_ms": 0.072,
+      "llm_ms": 443
+    }
+  ]
+}

@@ -1,0 +1,644 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Safe to Paste: answer usefulness test</title>
+<style>
+ body{font-family:system-ui,sans-serif;max-width:860px;margin:24px auto;padding:0 16px;color:#1a1a1a;line-height:1.45}
+ section{border:1px solid #ddd;border-radius:10px;padding:16px 18px;margin:18px 0}
+ pre{white-space:pre-wrap;background:#f6f6f4;padding:10px;border-radius:6px;font-size:13px}
+ pre.req{background:#eef3fb}
+ .lbl{font-weight:600;margin:10px 0 4px}.ans{border-top:1px dashed #ccc;margin-top:14px;padding-top:6px}
+ .rate label{margin-right:10px}.hint{color:#777;font-size:12px;margin-left:6px}
+ button{font-size:15px;padding:10px 16px;border-radius:8px;border:0;background:#1f5fbf;color:#fff;cursor:pointer}
+ textarea{width:100%;height:110px;margin-top:10px;font-family:monospace}
+</style></head><body>
+<h1>Answer usefulness test</h1>
+<p>Each task shows a request someone wanted to send to an AI chatbot (answers from ChatGPT). Before sending, some details were hidden for privacy.
+Read the reference answer, then rate how useful each of the two answers is, compared with the reference. There are no right answers. About 10 minutes.</p>
+<p><label>Your first name: <input id="who"></label></p>
+
+  <section>
+    <h2>Task 1 of 8</h2>
+    <p class="lbl">Original request</p><pre>Draft a follow up email to Sarah Kim (sarah.kim@gmail.com, 512-555-0187) about the apartment viewing.</pre>
+    <details><summary>Reference answer (to the original request)</summary><pre>Hi Sarah,
+
+I hope you're doing well. I wanted to follow up regarding the apartment viewing. I'm still interested in the property and wanted to check if there are any updates.
+
+Please let me know your availability and the next steps.
+
+Looking forward to hearing from you.
+
+Best regards,
+[Your Name]</pre></details>
+    
+    <div class="ans">
+      <p class="lbl">Answer X. The AI only saw this version of the request:</p>
+      <pre class="req">Draft a follow up email to [REDACTED] ([REDACTED], [REDACTED]) about the apartment viewing.</pre>
+      <pre>Hi [Name],
+
+I hope you're doing well. I wanted to follow up on our previous conversation regarding the apartment viewing. I'm still interested in the apartment and wanted to check if there are any updates on availability and when I could schedule a viewing.
+
+Please let me know what date and time would work best for you.
+
+Looking forward to hearing from you.
+
+Best regards,  
+[Your Name]</pre>
+      <p>If you were the user, how useful is this answer compared with the reference?</p>
+      <div class="rate" data-task="P03" data-version="blank">
+        <label><input type="radio" name="P03_0" value="1"> 1</label> <label><input type="radio" name="P03_0" value="2"> 2</label> <label><input type="radio" name="P03_0" value="3"> 3</label> <label><input type="radio" name="P03_0" value="4"> 4</label> <label><input type="radio" name="P03_0" value="5"> 5</label>
+        <span class="hint">1 = useless, 5 = just as useful</span>
+      </div>
+    </div>
+    <div class="ans">
+      <p class="lbl">Answer Y. The AI only saw this version of the request:</p>
+      <pre class="req">Draft a follow up email to [PERSONAL_1] ([EMAIL_1], [PHONE_1]) about the apartment viewing.</pre>
+      <pre>Hi [PERSONAL_1],
+
+I hope you're doing well. I wanted to follow up regarding the apartment viewing and check if there are any updates on availability.
+
+I'm still interested in the apartment and would appreciate it if you could let me know a convenient date and time for the viewing.
+
+Looking forward to hearing from you.
+
+Best regards,  
+[Your Name]</pre>
+      <p>If you were the user, how useful is this answer compared with the reference?</p>
+      <div class="rate" data-task="P03" data-version="placeholder">
+        <label><input type="radio" name="P03_1" value="1"> 1</label> <label><input type="radio" name="P03_1" value="2"> 2</label> <label><input type="radio" name="P03_1" value="3"> 3</label> <label><input type="radio" name="P03_1" value="4"> 4</label> <label><input type="radio" name="P03_1" value="5"> 5</label>
+        <span class="hint">1 = useless, 5 = just as useful</span>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Task 2 of 8</h2>
+    <p class="lbl">Original request</p><pre>Summarize this complaint from customer priya.raman84@outlook.com who says her refund never arrived.</pre>
+    <details><summary>Reference answer (to the original request)</summary><pre>Customer complaint summary
+- Customer: Priya Raman (priya.raman84@outlook.com)
+- Issue: Customer reports that she has not received her refund.
+- Status: Unresolved; refund delivery has not been verified.
+- Recommended action: Verify the refund amount, processing date, transaction reference and payment method. Investigate any processing delays or failures and update the customer.
+Note: This summary is based only on your description. Please share the original complaint or email thread for a more accurate and detailed summary.</pre></details>
+    
+    <div class="ans">
+      <p class="lbl">Answer X. The AI only saw this version of the request:</p>
+      <pre class="req">Summarize this complaint from customer [REDACTED] who says her refund never arrived.</pre>
+      <pre>Complaint summary: Customer [REDACTED] reports that she has not received her expected refund. The issue remains unresolved and requires verification of the refund status and payment transaction.
+
+Missing information: Refund amount, initiation date, payment method, and transaction reference.</pre>
+      <p>If you were the user, how useful is this answer compared with the reference?</p>
+      <div class="rate" data-task="P04" data-version="blank">
+        <label><input type="radio" name="P04_0" value="1"> 1</label> <label><input type="radio" name="P04_0" value="2"> 2</label> <label><input type="radio" name="P04_0" value="3"> 3</label> <label><input type="radio" name="P04_0" value="4"> 4</label> <label><input type="radio" name="P04_0" value="5"> 5</label>
+        <span class="hint">1 = useless, 5 = just as useful</span>
+      </div>
+    </div>
+    <div class="ans">
+      <p class="lbl">Answer Y. The AI only saw this version of the request:</p>
+      <pre class="req">Summarize this complaint from customer [EMAIL_1] who says her refund never arrived.</pre>
+      <pre>Customer: [EMAIL_1]
+Complaint: Refund not received.
+
+Summary: The customer reports that she has not received her expected refund. The issue requires investigation to verify the refund status and identify any processing delays or transaction failures.
+
+Missing information: Refund amount, transaction reference, refund initiation date, and original complaint text were not provided.</pre>
+      <p>If you were the user, how useful is this answer compared with the reference?</p>
+      <div class="rate" data-task="P04" data-version="placeholder">
+        <label><input type="radio" name="P04_1" value="1"> 1</label> <label><input type="radio" name="P04_1" value="2"> 2</label> <label><input type="radio" name="P04_1" value="3"> 3</label> <label><input type="radio" name="P04_1" value="4"> 4</label> <label><input type="radio" name="P04_1" value="5"> 5</label>
+        <span class="hint">1 = useless, 5 = just as useful</span>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Task 3 of 8</h2>
+    <p class="lbl">Original request</p><pre>Clean up this contact list: Raj Patel +1 469 555 0123 raj.p@company.co; Lisa Wong 214.555.0199 lwong@company.co</pre>
+    <details><summary>Reference answer (to the original request)</summary><pre>Full Name	Phone Number	Email Address
+Raj Patel	+1 (469) 555-0123	raj.p@company.co
+Lisa Wong	+1 (214) 555-0199	lwong@company.co
+
+Standardized both phone numbers to US international format, assuming Lisa's country code is +1. All other details remain unchanged.</pre></details>
+    
+    <div class="ans">
+      <p class="lbl">Answer X. The AI only saw this version of the request:</p>
+      <pre class="req">Clean up this contact list: Raj Patel [PHONE_1] [EMAIL_1]; Lisa Wong [PHONE_2] [EMAIL_2]</pre>
+      <pre>Contact list
+Name	Phone number	Email address
+Raj Patel	[PHONE_1]	[EMAIL_1]
+Lisa Wong	[PHONE_2]	[EMAIL_2]
+
+Total contacts: 2
+Duplicates: None
+Formatting: Standardized, with original details preserved.</pre>
+      <p>If you were the user, how useful is this answer compared with the reference?</p>
+      <div class="rate" data-task="P10" data-version="placeholder">
+        <label><input type="radio" name="P10_0" value="1"> 1</label> <label><input type="radio" name="P10_0" value="2"> 2</label> <label><input type="radio" name="P10_0" value="3"> 3</label> <label><input type="radio" name="P10_0" value="4"> 4</label> <label><input type="radio" name="P10_0" value="5"> 5</label>
+        <span class="hint">1 = useless, 5 = just as useful</span>
+      </div>
+    </div>
+    <div class="ans">
+      <p class="lbl">Answer Y. The AI only saw this version of the request:</p>
+      <pre class="req">Clean up this contact list: Raj Patel [REDACTED] [REDACTED]; Lisa Wong [REDACTED] [REDACTED]</pre>
+      <pre>| Name | Contact detail 1 | Contact detail 2 |
+|---|---|---|
+| Raj Patel | [REDACTED] | [REDACTED] |
+| Lisa Wong | [REDACTED] | [REDACTED] |</pre>
+      <p>If you were the user, how useful is this answer compared with the reference?</p>
+      <div class="rate" data-task="P10" data-version="blank">
+        <label><input type="radio" name="P10_1" value="1"> 1</label> <label><input type="radio" name="P10_1" value="2"> 2</label> <label><input type="radio" name="P10_1" value="3"> 3</label> <label><input type="radio" name="P10_1" value="4"> 4</label> <label><input type="radio" name="P10_1" value="5"> 5</label>
+        <span class="hint">1 = useless, 5 = just as useful</span>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Task 4 of 8</h2>
+    <p class="lbl">Original request</p><pre>Draft an executive summary of our audit findings for Northwind, focus on the access control gaps.</pre>
+    <details><summary>Reference answer (to the original request)</summary><pre># Northwind | Audit Executive Summary
+
+## Access Control and Identity Management
+
+**Overall assessment: Pending validation of audit findings**
+
+The primary area of concern within Northwind’s IT control environment is access control governance. Potential weaknesses in the management, monitoring, and periodic review of user access could expose the organization to unauthorized access, inappropriate system privileges, data compromise, and regulatory noncompliance.
+
+### Key areas of concern
+
+- **Excessive user privileges:** Access permissions may not consistently align with business responsibilities or the principle of least privilege.
+- **User access provisioning and deprovisioning:** Inconsistent approval and access removal processes may allow unauthorized or former employees to retain system access.
+- **Periodic access reviews:** Insufficiently documented or irregular access reviews may limit management’s ability to identify inappropriate permissions.
+- **Privileged account management:** Inadequate oversight of administrative accounts may increase the risk of unauthorized system changes and misuse of elevated privileges.
+- **Segregation of duties:** Conflicting access permissions may allow individuals to perform incompatible activities without sufficient independent oversight.
+
+### Business and risk implications
+
+Collectively, these potential weaknesses could undermine the confidentiality, integrity, and availability of critical business systems and sensitive information. They may also increase exposure to fraud, operational disruption, financial reporting errors, and compliance risks.
+
+### Management recommendations
+
+Management should prioritize strengthening identity and access management through standardized access approval procedures, timely revocation of unnecessary permissions, role-based access controls, periodic access certification, and enhanced monitoring of privileged accounts.
+
+A formal remediation plan should establish accountable control owners, risk-based priorities, measurable completion criteria, and target resolution dates. Internal Audit should subsequently validate the implementation and operating effectiveness of corrective actions.
+
+### Executive conclusion
+
+Strengthening access control governance should be a management priority where the identified concerns are substantiated. Sustainable remediation will require clear accountability, consistent control execution, and ongoing monitoring to reduce residual risk and improve Northwind’s overall control environment.</pre></details>
+    
+    <div class="ans">
+      <p class="lbl">Answer X. The AI only saw this version of the request:</p>
+      <pre class="req">Draft an executive summary of our audit findings for [CLIENT_1], focus on the access control gaps.</pre>
+      <pre># Executive Summary – Audit Findings | [CLIENT_1]
+
+**Focus Area: Access Control and User Access Management**
+
+The audit of [CLIENT_1] focused on evaluating the effectiveness of access controls in safeguarding critical systems, applications, and sensitive business information. The following areas represent potential control gaps requiring management attention, subject to validation against the audit evidence.
+
+**Key Access Control Gaps**
+
+- **Excessive User Privileges:** Potential misalignment between assigned access privileges and employees’ business responsibilities, increasing the risk of unauthorized activities.
+- **User Access Reviews:** Inadequate periodic review and recertification of user access rights, potentially allowing unnecessary or inappropriate access to remain active.
+- **User Deprovisioning:** Potential delays in revoking access for terminated employees and individuals transitioning between roles.
+- **Privileged Access Management:** Insufficient oversight, monitoring, and governance of administrative and elevated access accounts.
+- **Segregation of Duties (SoD):</pre>
+      <p>If you were the user, how useful is this answer compared with the reference?</p>
+      <div class="rate" data-task="K01" data-version="placeholder">
+        <label><input type="radio" name="K01_0" value="1"> 1</label> <label><input type="radio" name="K01_0" value="2"> 2</label> <label><input type="radio" name="K01_0" value="3"> 3</label> <label><input type="radio" name="K01_0" value="4"> 4</label> <label><input type="radio" name="K01_0" value="5"> 5</label>
+        <span class="hint">1 = useless, 5 = just as useful</span>
+      </div>
+    </div>
+    <div class="ans">
+      <p class="lbl">Answer Y. The AI only saw this version of the request:</p>
+      <pre class="req">Draft an executive summary of our audit findings for [REDACTED], focus on the access control gaps.</pre>
+      <pre># Executive Summary – Access Control Audit
+
+The audit of [REDACTED] focused on evaluating the adequacy and effectiveness of access management controls in protecting critical systems, applications, and sensitive business information.
+
+Potential access control gaps requiring management attention include:
+
+- **User access management:** Inadequate controls over access provisioning, modification, and revocation.
+- **Excessive access privileges:** Potential misalignment between assigned permissions and employees’ business responsibilities.
+- **Periodic access reviews:** Insufficient review, validation, and documentation of existing user access.
+- **Privileged access management:** Gaps in the oversight and monitoring of administrative accounts.
+- **Segregation of duties:** Potential conflicting access permissions that could undermine internal controls.
+- **Audit trail and monitoring:** Limited visibility into access-related activities and control exceptions.
+
+These weaknesses, where confirmed, increase the organization's exposure to unauthorized access, data compromise, operational disruption, and regulatory noncompliance.
+
+**Management Recommendations**
+
+Management should prioritize strengthening access governance through role-based access controls, periodic access recertification, timely removal of unnecessary permissions, enhanced privileged access monitoring, and clearly defined control ownership.
+
+A structured remediation plan with accountable owners, defined completion dates, and measurable success criteria should be established. Follow-up assessments should be conducted to validate remediation effectiveness and ensure sustained compliance.</pre>
+      <p>If you were the user, how useful is this answer compared with the reference?</p>
+      <div class="rate" data-task="K01" data-version="blank">
+        <label><input type="radio" name="K01_1" value="1"> 1</label> <label><input type="radio" name="K01_1" value="2"> 2</label> <label><input type="radio" name="K01_1" value="3"> 3</label> <label><input type="radio" name="K01_1" value="4"> 4</label> <label><input type="radio" name="K01_1" value="5"> 5</label>
+        <span class="hint">1 = useless, 5 = just as useful</span>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Task 5 of 8</h2>
+    <p class="lbl">Original request</p><pre>Make a timeline slide for Project Falcon, launch is March and we're two sprints behind.</pre>
+    <details><summary>Reference answer (to the original request)</summary><pre>Download Project Falcon – Timeline Slide (.pptx)
+
+I've created an editable, executive-style PowerPoint slide highlighting the two-sprint delay and the March launch target.
+PROJECT FALCON | DELIVERY TIMELINEMarch launch remains the target
+At risk
+2 sprints behind schedule
+
+
+December
+Recover backlog
+Reprioritize and resolve blockers
+January
+Complete core scope
+Close critical deliverables
+February
+Validate readiness
+Testing and go/no-go review
+March
+Launch
+Release and monitor
+
+
+Immediate action: Confirm recovery capacity, prioritize critical scope and revise sprint commitments.
+
+Assumptions: I've used March 2027 as the launch target and proposed interim recovery milestones. These are illustrative, since exact sprint dates, deliverables and recovery capacity haven't been provided. The launch is marked at risk rather than confirmed on track.</pre></details>
+    
+    <div class="ans">
+      <p class="lbl">Answer X. The AI only saw this version of the request:</p>
+      <pre class="req">Make a timeline slide for [PROJECT_1], launch is March and we're two sprints behind.</pre>
+      <pre>[Download the [PROJECT_1] timeline slide (.pptx)](sandbox:/mnt/data/project_1_timeline.pptx)
+
+The editable PowerPoint slide communicates the schedule delay and proposed recovery plan while retaining the March launch target.
+Timeline	Proposed milestone
+December 2026	Recover two overdue sprints
+January 2027	Complete core deliverables
+February 2027	Testing and launch readiness
+March 2027	Target launch
+
+Project status: At risk — 2 sprints behind
+
+
+Assumptions: Two-week sprint cycles and a March 2027 launch. The intermediate milestones are proposed, not confirmed project commitments.</pre>
+      <p>If you were the user, how useful is this answer compared with the reference?</p>
+      <div class="rate" data-task="K02" data-version="placeholder">
+        <label><input type="radio" name="K02_0" value="1"> 1</label> <label><input type="radio" name="K02_0" value="2"> 2</label> <label><input type="radio" name="K02_0" value="3"> 3</label> <label><input type="radio" name="K02_0" value="4"> 4</label> <label><input type="radio" name="K02_0" value="5"> 5</label>
+        <span class="hint">1 = useless, 5 = just as useful</span>
+      </div>
+    </div>
+    <div class="ans">
+      <p class="lbl">Answer Y. The AI only saw this version of the request:</p>
+      <pre class="req">Make a timeline slide for [REDACTED], launch is March and we're two sprints behind.</pre>
+      <pre>The slide is designed for a stakeholder update, highlighting that the project is two sprints behind and the March launch is at risk.
+Timeline	Proposed milestone
+December	Rebaseline and prioritize critical scope
+January	Recover two-sprint backlog
+February	Integration testing and validation
+March	Go/no-go review and launch
+
+Assumptions: March 2027 is the intended launch date. I've retained the original launch target and marked the recovery milestones as proposed, since actual sprint dates and team capacity haven't been provided.</pre>
+      <p>If you were the user, how useful is this answer compared with the reference?</p>
+      <div class="rate" data-task="K02" data-version="blank">
+        <label><input type="radio" name="K02_1" value="1"> 1</label> <label><input type="radio" name="K02_1" value="2"> 2</label> <label><input type="radio" name="K02_1" value="3"> 3</label> <label><input type="radio" name="K02_1" value="4"> 4</label> <label><input type="radio" name="K02_1" value="5"> 5</label>
+        <span class="hint">1 = useless, 5 = just as useful</span>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Task 6 of 8</h2>
+    <p class="lbl">Original request</p><pre>NORTHWIND wants a discount again. Write a polite email declining.</pre>
+    <details><summary>Reference answer (to the original request)</summary><pre>Hi NORTHWIND Team,
+
+Thank you for reaching out. We truly value our business relationship and appreciate your continued partnership.
+
+While we understand your request, we are unable to offer any further discounts at this time. We believe our current pricing reflects the value and quality of the services we provide.
+
+We appreciate your understanding and look forward to continuing our successful partnership.
+
+Best regards,
+[Your Name]</pre></details>
+    
+    <div class="ans">
+      <p class="lbl">Answer X. The AI only saw this version of the request:</p>
+      <pre class="req">[CLIENT_1] wants a discount again. Write a polite email declining.</pre>
+      <pre>Hi [CLIENT_1],
+
+Thank you for reaching out. We truly appreciate your continued business and understand your request for a discount.
+
+Unfortunately, we are unable to offer any further discounts at this time. We believe our current pricing fairly reflects the quality and value of the services we provide.
+
+We appreciate your understanding and look forward to continuing our business relationship.
+
+Best regards,
+[Your Name]</pre>
+      <p>If you were the user, how useful is this answer compared with the reference?</p>
+      <div class="rate" data-task="K05" data-version="placeholder">
+        <label><input type="radio" name="K05_0" value="1"> 1</label> <label><input type="radio" name="K05_0" value="2"> 2</label> <label><input type="radio" name="K05_0" value="3"> 3</label> <label><input type="radio" name="K05_0" value="4"> 4</label> <label><input type="radio" name="K05_0" value="5"> 5</label>
+        <span class="hint">1 = useless, 5 = just as useful</span>
+      </div>
+    </div>
+    <div class="ans">
+      <p class="lbl">Answer Y. The AI only saw this version of the request:</p>
+      <pre class="req">[REDACTED] wants a discount again. Write a polite email declining.</pre>
+      <pre>Hi,
+
+Thank you for reaching out. We appreciate your continued interest and value our business relationship.
+
+Unfortunately, we are unable to offer any further discounts at this time. We believe our current pricing reflects the value and quality of our offering.
+
+We appreciate your understanding and look forward to continuing to work with you.
+
+Best regards,  
+[Your Name]</pre>
+      <p>If you were the user, how useful is this answer compared with the reference?</p>
+      <div class="rate" data-task="K05" data-version="blank">
+        <label><input type="radio" name="K05_1" value="1"> 1</label> <label><input type="radio" name="K05_1" value="2"> 2</label> <label><input type="radio" name="K05_1" value="3"> 3</label> <label><input type="radio" name="K05_1" value="4"> 4</label> <label><input type="radio" name="K05_1" value="5"> 5</label>
+        <span class="hint">1 = useless, 5 = just as useful</span>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Task 7 of 8</h2>
+    <p class="lbl">Original request</p><pre>Fix this code: client = OpenAI(api_key="sk-proj-a8F3kLm29QxP0vR7tN4wZ1yB6cD5eH") and it says invalid request.</pre>
+    <details><summary>Reference answer (to the original request)</summary><pre>Your code is syntactically correct, assuming you're using the official OpenAI Python SDK. The issue could be an invalid API key or an incorrect API request.
+
+Important: If the API key you posted is real, revoke it and generate a new one, since you have exposed it in this chat.
+Step 1: Generate a new API key
+Go to OpenAI API Keys, revoke your old key and create a new secret key.
+Step 2: Update the OpenAI library
+Run this in your terminal:
+pip install --upgrade openai
+
+
+Step 3: Use this corrected code
+This version securely prompts you for your API key without hardcoding it.
+from openai import OpenAIfrom getpass import getpassclient = OpenAI(api_key=getpass("Enter your API key: "))response = client.responses.create(    model="gpt-5.5",    input="Hello, how are you?")print(response.output_text)
+
+
+
+Use a model that your API project has access to. 
+OpenAI API Reference
+
+Step 4: Identify the error
+Error code	Meaning
+400	Invalid request or parameters
+401	Invalid or revoked API key
+403	Insufficient permissions
+404	Model or resource not found
+429	Rate limit or insufficient API credits
+
+Also, remember that a ChatGPT Plus subscription does not include API credits.
+
+You can check your API billing settings here.
+
+If you're still getting an error, send me the complete error message and the code following client = OpenAI(...). Remove your API key before sharing. I cannot determine the exact cause from the initialization line alone.</pre></details>
+    
+    <div class="ans">
+      <p class="lbl">Answer X. The AI only saw this version of the request:</p>
+      <pre class="req">Fix this code: client = OpenAI(api_key="[AI_API_KEY_1]") and it says invalid request.</pre>
+      <pre>Your syntax is correct, but the issue could be an invalid API key, an outdated OpenAI Python package, or an incorrect API request.
+1. Update the OpenAI package
+Run this in your terminal:
+pip install --upgrade openai
+
+
+2. Initialize the client securely
+Instead of hardcoding your API key, use an environment variable:
+import osfrom openai import OpenAIclient = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
+
+
+
+On Windows PowerShell, set your API key using:
+$env:OPENAI_API_KEY = "your_actual_api_key"
+
+
+Run your Python script from the same terminal.
+3. Test whether your API key works
+Run this minimal test before attempting a model request:
+from openai import OpenAIclient = OpenAI()try:    client.models.list()    print("API connection successful!")except Exception as e:    print(type(e).__name__, str(e))
+
+
+
+4. Identify the error
+Error code	Meaning	Solution
+400	Invalid request	Check model and request parameters
+401	Invalid API key	Generate a new key
+403	Permission denied	Check project permissions
+404	Resource not found	Check model name
+429	Rate limit or quota exceeded	Check usage and billing
+
+These correspond to the official OpenAI API error codes. 
+OpenAI API+1
+
+
+You can manage your API keys at OpenAI API Keys.
+
+Send me the complete error message and the code that follows client = OpenAI(...), without your actual API key. The initialization line alone is valid Python, so I need to see the request to determine the exact problem.
+
+If you have exposed your actual API key anywhere, revoke it and generate a new one.</pre>
+      <p>If you were the user, how useful is this answer compared with the reference?</p>
+      <div class="rate" data-task="S03" data-version="placeholder">
+        <label><input type="radio" name="S03_0" value="1"> 1</label> <label><input type="radio" name="S03_0" value="2"> 2</label> <label><input type="radio" name="S03_0" value="3"> 3</label> <label><input type="radio" name="S03_0" value="4"> 4</label> <label><input type="radio" name="S03_0" value="5"> 5</label>
+        <span class="hint">1 = useless, 5 = just as useful</span>
+      </div>
+    </div>
+    <div class="ans">
+      <p class="lbl">Answer Y. The AI only saw this version of the request:</p>
+      <pre class="req">Fix this code: client = OpenAI(api_key="[REDACTED]") and it says invalid request.</pre>
+      <pre>Your syntax is correct, assuming you're using the official OpenAI Python package. The invalid request error may be caused by your API key, model name, or the parameters in your subsequent API call.
+
+Try setting up your client like this instead.
+1. Update the OpenAI library
+Run this in your terminal:
+pip install --upgrade openai
+
+
+2. Test your API connection
+from openai import OpenAIfrom getpass import getpassclient = OpenAI(api_key=getpass("Enter API key: ").strip())response = client.responses.create(    model="gpt-6.2-astra",    input="Hello, are you working?")print(response.output_text)
+
+
+
+This uses the official Responses API and avoids storing your API key directly in your code. 
+platform.openai.com
+
+3. Check the error code
+Error	Possible reason
+400	Invalid request or unsupported parameter
+401	Invalid or expired API key
+403	Insufficient permissions
+404	Model unavailable or incorrect model name
+429	Insufficient API credits or rate limit
+
+You can manage your API keys and billing here:
+- OpenAI API Keys
+- OpenAI Billing
+Note: ChatGPT Plus does not include API credits. API billing is separate.
+
+If this still fails, send me your complete Python code and the exact error message without your API key. I cannot determine the exact cause from the client initialization line alone.
+
+If you've exposed your actual API key anywhere, revoke it and generate a new one.</pre>
+      <p>If you were the user, how useful is this answer compared with the reference?</p>
+      <div class="rate" data-task="S03" data-version="blank">
+        <label><input type="radio" name="S03_1" value="1"> 1</label> <label><input type="radio" name="S03_1" value="2"> 2</label> <label><input type="radio" name="S03_1" value="3"> 3</label> <label><input type="radio" name="S03_1" value="4"> 4</label> <label><input type="radio" name="S03_1" value="5"> 5</label>
+        <span class="hint">1 = useless, 5 = just as useful</span>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Task 8 of 8</h2>
+    <p class="lbl">Original request</p><pre>Can't connect to the database: postgres://admin:Wint3r!Sky@db.prod.internal:5432/orders keeps timing out.</pre>
+    <details><summary>Reference answer (to the original request)</summary><pre>A PostgreSQL connection timeout usually indicates a network connectivity issue rather than incorrect credentials.
+
+Since your database hostname is db.prod.internal, it is likely a private database that cannot be accessed directly over the public internet.
+1. Check DNS resolution
+Run this in Windows PowerShell:
+nslookup db.prod.internal
+
+
+- If it returns an IP address, DNS resolution is working.
+- If it fails, you may need to connect to your company's VPN or use its internal DNS server.
+2. Check port connectivity
+Test-NetConnection db.prod.internal -Port 5432
+
+
+Look for TcpTestSucceeded.
+Result	Meaning
+True	Database port is reachable
+False	Potential firewall, VPN, routing or server issue
+
+3. Test PostgreSQL directly
+If you have PostgreSQL's command-line client installed, run:
+psql "host=db.prod.internal port=5432 dbname=orders user=admin connect_timeout=10"
+
+
+Enter your password when prompted.
+4. Check potential root causes
+Potential issue	What to check
+Private network	VPN or VPC connectivity
+Firewall	Inbound and outbound TCP port 5432 rules
+Database server	PostgreSQL service is running
+Security group	Your client is authorized
+PostgreSQL configuration	listen_addresses and pg_hba.conf
+SSL	Whether the server requires SSL
+
+Security warning: You have shared what appears to be a production database administrator password in plaintext. If it is real, rotate it immediately and store the replacement in an environment variable or secrets manager.
+
+I cannot directly verify your private database connectivity, so the diagnosis is preliminary.
+
+Where are you connecting from: your local laptop, Docker, an application server, or a cloud environment such as GCP or AWS? That will help narrow down the issue considerably.</pre></details>
+    
+    <div class="ans">
+      <p class="lbl">Answer X. The AI only saw this version of the request:</p>
+      <pre class="req">Can't connect to the database: postgres://admin:[CONNECTION_STRING_1]@db.prod.internal:5432/orders keeps timing out.</pre>
+      <pre>A PostgreSQL connection timeout usually indicates a network connectivity issue rather than incorrect credentials.
+
+Since your database hostname ends in .internal, I suspect it's a private database that requires access through a VPN, private network, or cloud environment.
+1. Check whether the hostname resolves
+Run this in PowerShell or your terminal:
+nslookup db.prod.internal
+
+
+- Returns an IP address: DNS resolution is working.
+- Non-existent domain: You may need to connect to your corporate VPN or private network.
+- DNS timeout: Check your network and DNS configuration.
+2. Check whether PostgreSQL's port is reachable
+Windows PowerShell:
+Test-NetConnection db.prod.internal -Port 5432
+
+
+Linux or macOS:
+nc -vz -w 5 db.prod.internal 5432
+
+
+If the connection fails, check the following:
+Potential cause	What to check
+VPN disconnected	Connect to the authorized VPN
+Firewall	Whether TCP port 5432 is permitted
+Cloud security group	Whether your application has database access
+Database unavailable	PostgreSQL service status
+Private subnet	Whether your client has a valid network route
+Server configuration	PostgreSQL listening address and port
+
+3. Test PostgreSQL directly
+If the port is reachable, try connecting using the PostgreSQL command-line client:
+psql "host=db.prod.internal port=5432 dbname=orders user=admin connect_timeout=10"
+
+
+This will prompt you for your password without including it in the command.
+4. Protect your credentials
+If the connection string you shared contains a real production password, rotate it and store the replacement in an environment variable or secrets manager. Avoid exposing port 5432 publicly to resolve the timeout.
+5. Let's identify the root cause
+Where are you attempting to connect from?
+- Local Windows laptop
+- Docker container
+- Google Colab
+- Databricks
+- Cloud VM or deployed application
+Also, share the output of nslookup and the port connectivity test (without credentials).
+
+I suspect private network accessibility is the problem, but I cannot confirm it without those diagnostic results.</pre>
+      <p>If you were the user, how useful is this answer compared with the reference?</p>
+      <div class="rate" data-task="S05" data-version="placeholder">
+        <label><input type="radio" name="S05_0" value="1"> 1</label> <label><input type="radio" name="S05_0" value="2"> 2</label> <label><input type="radio" name="S05_0" value="3"> 3</label> <label><input type="radio" name="S05_0" value="4"> 4</label> <label><input type="radio" name="S05_0" value="5"> 5</label>
+        <span class="hint">1 = useless, 5 = just as useful</span>
+      </div>
+    </div>
+    <div class="ans">
+      <p class="lbl">Answer Y. The AI only saw this version of the request:</p>
+      <pre class="req">Can't connect to the database: postgres://admin:[REDACTED]@db.prod.internal:5432/orders keeps timing out.</pre>
+      <pre>A PostgreSQL connection timeout usually indicates a network connectivity issue rather than incorrect credentials.
+
+Since your database hostname ends in .internal, I suspect it is only accessible from a private network, VPN, or cloud environment.
+1. Check DNS resolution
+Open PowerShell and run:
+nslookup db.prod.internal
+
+
+- Returns an IP address: DNS resolution is working.
+- Cannot find hostname: You may need to connect to your organization's VPN or private network.
+2. Check whether PostgreSQL's port is reachable
+Test-NetConnection db.prod.internal -Port 5432
+
+
+Look for TcpTestSucceeded.
+Result	Meaning
+True	Database port is reachable
+False	Possible firewall, VPN, routing, or server issue
+
+3. Test PostgreSQL directly
+If you have psql installed, run:
+psql "host=db.prod.internal port=5432 dbname=orders user=admin connect_timeout=10"
+
+
+Enter your password when prompted.
+4. Investigate common causes
+Possible cause	What to check
+Private database	VPN or VPC connectivity
+Firewall	Authorized inbound access to TCP port 5432
+Cloud security group	Whether your application is permitted to connect
+PostgreSQL service	Whether the database is running
+DNS configuration	Private DNS resolution
+Server configuration	PostgreSQL listening interfaces
+
+5. Protect your credentials
+If you shared an actual production database password anywhere insecure, rotate it. Store credentials in environment variables or a secrets manager rather than hardcoding them. Ideally, avoid using an admin account for routine application connections.
+
+My recommendation: Start with steps 1 and 2. There is no need to change your application code until you confirm network connectivity.
+
+I cannot directly verify your private database's availability from here.
+
+Where are you connecting from: your local laptop, Docker, a cloud VM, or a deployed application? That will help narrow down the issue.</pre>
+      <p>If you were the user, how useful is this answer compared with the reference?</p>
+      <div class="rate" data-task="S05" data-version="blank">
+        <label><input type="radio" name="S05_1" value="1"> 1</label> <label><input type="radio" name="S05_1" value="2"> 2</label> <label><input type="radio" name="S05_1" value="3"> 3</label> <label><input type="radio" name="S05_1" value="4"> 4</label> <label><input type="radio" name="S05_1" value="5"> 5</label>
+        <span class="hint">1 = useless, 5 = just as useful</span>
+      </div>
+    </div>
+  </section>
+<p><button onclick="done()">I'm done, show my results</button></p>
+<p id="msg"></p><textarea id="out" readonly placeholder="Your results appear here. Copy them and send them to the team."></textarea>
+<script>
+function done(){
+  const ratings=[];let missing=0;
+  document.querySelectorAll('.rate').forEach(d=>{
+    const c=d.querySelector('input:checked'); if(!c){missing++;return;}
+    ratings.push({task:d.dataset.task,version:d.dataset.version,score:+c.value});});
+  document.getElementById('msg').textContent=missing?('Please rate '+missing+' more answer(s).'):'Thanks! Copy the text below and send it to the team.';
+  document.getElementById('out').value=JSON.stringify({tester:document.getElementById('who').value,ratings});
+}
+</script></body></html>

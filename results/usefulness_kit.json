@@ -1,0 +1,138 @@
+[
+  {
+    "id": "P03",
+    "prompts": {
+      "original": "Draft a follow up email to Sarah Kim (sarah.kim@gmail.com, 512-555-0187) about the apartment viewing.",
+      "blank": "Draft a follow up email to [REDACTED] ([REDACTED], [REDACTED]) about the apartment viewing.",
+      "placeholder": "Draft a follow up email to [PERSONAL_1] ([EMAIL_1], [PHONE_1]) about the apartment viewing."
+    },
+    "answers": {
+      "original": "Hi Sarah,\n\nI hope you're doing well. I wanted to follow up regarding the apartment viewing. I'm still interested in the property and wanted to check if there are any updates.\n\nPlease let me know your availability and the next steps.\n\nLooking forward to hearing from you.\n\nBest regards,\n[Your Name]",
+      "blank": "Hi [Name],\n\nI hope you're doing well. I wanted to follow up on our previous conversation regarding the apartment viewing. I'm still interested in the apartment and wanted to check if there are any updates on availability and when I could schedule a viewing.\n\nPlease let me know what date and time would work best for you.\n\nLooking forward to hearing from you.\n\nBest regards,  \n[Your Name]",
+      "placeholder": "Hi [PERSONAL_1],\n\nI hope you're doing well. I wanted to follow up regarding the apartment viewing and check if there are any updates on availability.\n\nI'm still interested in the apartment and would appreciate it if you could let me know a convenient date and time for the viewing.\n\nLooking forward to hearing from you.\n\nBest regards,  \n[Your Name]"
+    },
+    "order": [
+      "blank",
+      "placeholder"
+    ]
+  },
+  {
+    "id": "P04",
+    "prompts": {
+      "original": "Summarize this complaint from customer priya.raman84@outlook.com who says her refund never arrived.",
+      "blank": "Summarize this complaint from customer [REDACTED] who says her refund never arrived.",
+      "placeholder": "Summarize this complaint from customer [EMAIL_1] who says her refund never arrived."
+    },
+    "answers": {
+      "original": "Customer complaint summary\n- Customer: Priya Raman (priya.raman84@outlook.com)\n- Issue: Customer reports that she has not received her refund.\n- Status: Unresolved; refund delivery has not been verified.\n- Recommended action: Verify the refund amount, processing date, transaction reference and payment method. Investigate any processing delays or failures and update the customer.\nNote: This summary is based only on your description. Please share the original complaint or email thread for a more accurate and detailed summary.",
+      "blank": "Complaint summary: Customer [REDACTED] reports that she has not received her expected refund. The issue remains unresolved and requires verification of the refund status and payment transaction.\n\nMissing information: Refund amount, initiation date, payment method, and transaction reference.",
+      "placeholder": "Customer: [EMAIL_1]\nComplaint: Refund not received.\n\nSummary: The customer reports that she has not received her expected refund. The issue requires investigation to verify the refund status and identify any processing delays or transaction failures.\n\nMissing information: Refund amount, transaction reference, refund initiation date, and original complaint text were not provided."
+    },
+    "order": [
+      "blank",
+      "placeholder"
+    ]
+  },
+  {
+    "id": "P10",
+    "prompts": {
+      "original": "Clean up this contact list: Raj Patel +1 469 555 0123 raj.p@company.co; Lisa Wong 214.555.0199 lwong@company.co",
+      "blank": "Clean up this contact list: Raj Patel [REDACTED] [REDACTED]; Lisa Wong [REDACTED] [REDACTED]",
+      "placeholder": "Clean up this contact list: Raj Patel [PHONE_1] [EMAIL_1]; Lisa Wong [PHONE_2] [EMAIL_2]"
+    },
+    "answers": {
+      "original": "Full Name\tPhone Number\tEmail Address\nRaj Patel\t+1 (469) 555-0123\traj.p@company.co\nLisa Wong\t+1 (214) 555-0199\tlwong@company.co\n\nStandardized both phone numbers to US international format, assuming Lisa's country code is +1. All other details remain unchanged.",
+      "blank": "| Name | Contact detail 1 | Contact detail 2 |\n|---|---|---|\n| Raj Patel | [REDACTED] | [REDACTED] |\n| Lisa Wong | [REDACTED] | [REDACTED] |",
+      "placeholder": "Contact list\nName\tPhone number\tEmail address\nRaj Patel\t[PHONE_1]\t[EMAIL_1]\nLisa Wong\t[PHONE_2]\t[EMAIL_2]\n\nTotal contacts: 2\nDuplicates: None\nFormatting: Standardized, with original details preserved."
+    },
+    "order": [
+      "placeholder",
+      "blank"
+    ]
+  },
+  {
+    "id": "K01",
+    "prompts": {
+      "original": "Draft an executive summary of our audit findings for Northwind, focus on the access control gaps.",
+      "blank": "Draft an executive summary of our audit findings for [REDACTED], focus on the access control gaps.",
+      "placeholder": "Draft an executive summary of our audit findings for [CLIENT_1], focus on the access control gaps."
+    },
+    "answers": {
+      "original": "# Northwind | Audit Executive Summary\n\n## Access Control and Identity Management\n\n**Overall assessment: Pending validation of audit findings**\n\nThe primary area of concern within Northwind’s IT control environment is access control governance. Potential weaknesses in the management, monitoring, and periodic review of user access could expose the organization to unauthorized access, inappropriate system privileges, data compromise, and regulatory noncompliance.\n\n### Key areas of concern\n\n- **Excessive user privileges:** Access permissions may not consistently align with business responsibilities or the principle of least privilege.\n- **User access provisioning and deprovisioning:** Inconsistent approval and access removal processes may allow unauthorized or former employees to retain system access.\n- **Periodic access reviews:** Insufficiently documented or irregular access reviews may limit management’s ability to identify inappropriate permissions.\n- **Privileged account management:** Inadequate oversight of administrative accounts may increase the risk of unauthorized system changes and misuse of elevated privileges.\n- **Segregation of duties:** Conflicting access permissions may allow individuals to perform incompatible activities without sufficient independent oversight.\n\n### Business and risk implications\n\nCollectively, these potential weaknesses could undermine the confidentiality, integrity, and availability of critical business systems and sensitive information. They may also increase exposure to fraud, operational disruption, financial reporting errors, and compliance risks.\n\n### Management recommendations\n\nManagement should prioritize strengthening identity and access management through standardized access approval procedures, timely revocation of unnecessary permissions, role-based access controls, periodic access certification, and enhanced monitoring of privileged accounts.\n\nA formal remediation plan should establish accountable control owners, risk-based priorities, measurable completion criteria, and target resolution dates. Internal Audit should subsequently validate the implementation and operating effectiveness of corrective actions.\n\n### Executive conclusion\n\nStrengthening access control governance should be a management priority where the identified concerns are substantiated. Sustainable remediation will require clear accountability, consistent control execution, and ongoing monitoring to reduce residual risk and improve Northwind’s overall control environment.",
+      "blank": "# Executive Summary – Access Control Audit\n\nThe audit of [REDACTED] focused on evaluating the adequacy and effectiveness of access management controls in protecting critical systems, applications, and sensitive business information.\n\nPotential access control gaps requiring management attention include:\n\n- **User access management:** Inadequate controls over access provisioning, modification, and revocation.\n- **Excessive access privileges:** Potential misalignment between assigned permissions and employees’ business responsibilities.\n- **Periodic access reviews:** Insufficient review, validation, and documentation of existing user access.\n- **Privileged access management:** Gaps in the oversight and monitoring of administrative accounts.\n- **Segregation of duties:** Potential conflicting access permissions that could undermine internal controls.\n- **Audit trail and monitoring:** Limited visibility into access-related activities and control exceptions.\n\nThese weaknesses, where confirmed, increase the organization's exposure to unauthorized access, data compromise, operational disruption, and regulatory noncompliance.\n\n**Management Recommendations**\n\nManagement should prioritize strengthening access governance through role-based access controls, periodic access recertification, timely removal of unnecessary permissions, enhanced privileged access monitoring, and clearly defined control ownership.\n\nA structured remediation plan with accountable owners, defined completion dates, and measurable success criteria should be established. Follow-up assessments should be conducted to validate remediation effectiveness and ensure sustained compliance.",
+      "placeholder": "# Executive Summary – Audit Findings | [CLIENT_1]\n\n**Focus Area: Access Control and User Access Management**\n\nThe audit of [CLIENT_1] focused on evaluating the effectiveness of access controls in safeguarding critical systems, applications, and sensitive business information. The following areas represent potential control gaps requiring management attention, subject to validation against the audit evidence.\n\n**Key Access Control Gaps**\n\n- **Excessive User Privileges:** Potential misalignment between assigned access privileges and employees’ business responsibilities, increasing the risk of unauthorized activities.\n- **User Access Reviews:** Inadequate periodic review and recertification of user access rights, potentially allowing unnecessary or inappropriate access to remain active.\n- **User Deprovisioning:** Potential delays in revoking access for terminated employees and individuals transitioning between roles.\n- **Privileged Access Management:** Insufficient oversight, monitoring, and governance of administrative and elevated access accounts.\n- **Segregation of Duties (SoD):"
+    },
+    "order": [
+      "placeholder",
+      "blank"
+    ]
+  },
+  {
+    "id": "K02",
+    "prompts": {
+      "original": "Make a timeline slide for Project Falcon, launch is March and we're two sprints behind.",
+      "blank": "Make a timeline slide for [REDACTED], launch is March and we're two sprints behind.",
+      "placeholder": "Make a timeline slide for [PROJECT_1], launch is March and we're two sprints behind."
+    },
+    "answers": {
+      "original": "Download Project Falcon – Timeline Slide (.pptx)\n\nI've created an editable, executive-style PowerPoint slide highlighting the two-sprint delay and the March launch target.\nPROJECT FALCON | DELIVERY TIMELINEMarch launch remains the target\nAt risk\n2 sprints behind schedule\n\n\nDecember\nRecover backlog\nReprioritize and resolve blockers\nJanuary\nComplete core scope\nClose critical deliverables\nFebruary\nValidate readiness\nTesting and go/no-go review\nMarch\nLaunch\nRelease and monitor\n\n\nImmediate action: Confirm recovery capacity, prioritize critical scope and revise sprint commitments.\n\nAssumptions: I've used March 2027 as the launch target and proposed interim recovery milestones. These are illustrative, since exact sprint dates, deliverables and recovery capacity haven't been provided. The launch is marked at risk rather than confirmed on track.",
+      "blank": "The slide is designed for a stakeholder update, highlighting that the project is two sprints behind and the March launch is at risk.\nTimeline\tProposed milestone\nDecember\tRebaseline and prioritize critical scope\nJanuary\tRecover two-sprint backlog\nFebruary\tIntegration testing and validation\nMarch\tGo/no-go review and launch\n\nAssumptions: March 2027 is the intended launch date. I've retained the original launch target and marked the recovery milestones as proposed, since actual sprint dates and team capacity haven't been provided.",
+      "placeholder": "[Download the [PROJECT_1] timeline slide (.pptx)](sandbox:/mnt/data/project_1_timeline.pptx)\n\nThe editable PowerPoint slide communicates the schedule delay and proposed recovery plan while retaining the March launch target.\nTimeline\tProposed milestone\nDecember 2026\tRecover two overdue sprints\nJanuary 2027\tComplete core deliverables\nFebruary 2027\tTesting and launch readiness\nMarch 2027\tTarget launch\n\nProject status: At risk — 2 sprints behind\n\n\nAssumptions: Two-week sprint cycles and a March 2027 launch. The intermediate milestones are proposed, not confirmed project commitments."
+    },
+    "order": [
+      "placeholder",
+      "blank"
+    ]
+  },
+  {
+    "id": "K05",
+    "prompts": {
+      "original": "NORTHWIND wants a discount again. Write a polite email declining.",
+      "blank": "[REDACTED] wants a discount again. Write a polite email declining.",
+      "placeholder": "[CLIENT_1] wants a discount again. Write a polite email declining."
+    },
+    "answers": {
+      "original": "Hi NORTHWIND Team,\n\nThank you for reaching out. We truly value our business relationship and appreciate your continued partnership.\n\nWhile we understand your request, we are unable to offer any further discounts at this time. We believe our current pricing reflects the value and quality of the services we provide.\n\nWe appreciate your understanding and look forward to continuing our successful partnership.\n\nBest regards,\n[Your Name]",
+      "blank": "Hi,\n\nThank you for reaching out. We appreciate your continued interest and value our business relationship.\n\nUnfortunately, we are unable to offer any further discounts at this time. We believe our current pricing reflects the value and quality of our offering.\n\nWe appreciate your understanding and look forward to continuing to work with you.\n\nBest regards,  \n[Your Name]",
+      "placeholder": "Hi [CLIENT_1],\n\nThank you for reaching out. We truly appreciate your continued business and understand your request for a discount.\n\nUnfortunately, we are unable to offer any further discounts at this time. We believe our current pricing fairly reflects the quality and value of the services we provide.\n\nWe appreciate your understanding and look forward to continuing our business relationship.\n\nBest regards,\n[Your Name]"
+    },
+    "order": [
+      "placeholder",
+      "blank"
+    ]
+  },
+  {
+    "id": "S03",
+    "prompts": {
+      "original": "Fix this code: client = OpenAI(api_key=\"sk-proj-a8F3kLm29QxP0vR7tN4wZ1yB6cD5eH\") and it says invalid request.",
+      "blank": "Fix this code: client = OpenAI(api_key=\"[REDACTED]\") and it says invalid request.",
+      "placeholder": "Fix this code: client = OpenAI(api_key=\"[AI_API_KEY_1]\") and it says invalid request."
+    },
+    "answers": {
+      "original": "Your code is syntactically correct, assuming you're using the official OpenAI Python SDK. The issue could be an invalid API key or an incorrect API request.\n\nImportant: If the API key you posted is real, revoke it and generate a new one, since you have exposed it in this chat.\nStep 1: Generate a new API key\nGo to OpenAI API Keys, revoke your old key and create a new secret key.\nStep 2: Update the OpenAI library\nRun this in your terminal:\npip install --upgrade openai\n\n\nStep 3: Use this corrected code\nThis version securely prompts you for your API key without hardcoding it.\nfrom openai import OpenAIfrom getpass import getpassclient = OpenAI(api_key=getpass(\"Enter your API key: \"))response = client.responses.create(    model=\"gpt-5.5\",    input=\"Hello, how are you?\")print(response.output_text)\n\n\n\nUse a model that your API project has access to. \nOpenAI API Reference\n\nStep 4: Identify the error\nError code\tMeaning\n400\tInvalid request or parameters\n401\tInvalid or revoked API key\n403\tInsufficient permissions\n404\tModel or resource not found\n429\tRate limit or insufficient API credits\n\nAlso, remember that a ChatGPT Plus subscription does not include API credits.\n\nYou can check your API billing settings here.\n\nIf you're still getting an error, send me the complete error message and the code following client = OpenAI(...). Remove your API key before sharing. I cannot determine the exact cause from the initialization line alone.",
+      "blank": "Your syntax is correct, assuming you're using the official OpenAI Python package. The invalid request error may be caused by your API key, model name, or the parameters in your subsequent API call.\n\nTry setting up your client like this instead.\n1. Update the OpenAI library\nRun this in your terminal:\npip install --upgrade openai\n\n\n2. Test your API connection\nfrom openai import OpenAIfrom getpass import getpassclient = OpenAI(api_key=getpass(\"Enter API key: \").strip())response = client.responses.create(    model=\"gpt-6.2-astra\",    input=\"Hello, are you working?\")print(response.output_text)\n\n\n\nThis uses the official Responses API and avoids storing your API key directly in your code. \nplatform.openai.com\n\n3. Check the error code\nError\tPossible reason\n400\tInvalid request or unsupported parameter\n401\tInvalid or expired API key\n403\tInsufficient permissions\n404\tModel unavailable or incorrect model name\n429\tInsufficient API credits or rate limit\n\nYou can manage your API keys and billing here:\n- OpenAI API Keys\n- OpenAI Billing\nNote: ChatGPT Plus does not include API credits. API billing is separate.\n\nIf this still fails, send me your complete Python code and the exact error message without your API key. I cannot determine the exact cause from the client initialization line alone.\n\nIf you've exposed your actual API key anywhere, revoke it and generate a new one.",
+      "placeholder": "Your syntax is correct, but the issue could be an invalid API key, an outdated OpenAI Python package, or an incorrect API request.\n1. Update the OpenAI package\nRun this in your terminal:\npip install --upgrade openai\n\n\n2. Initialize the client securely\nInstead of hardcoding your API key, use an environment variable:\nimport osfrom openai import OpenAIclient = OpenAI(api_key=os.environ[\"OPENAI_API_KEY\"])\n\n\n\nOn Windows PowerShell, set your API key using:\n$env:OPENAI_API_KEY = \"your_actual_api_key\"\n\n\nRun your Python script from the same terminal.\n3. Test whether your API key works\nRun this minimal test before attempting a model request:\nfrom openai import OpenAIclient = OpenAI()try:    client.models.list()    print(\"API connection successful!\")except Exception as e:    print(type(e).__name__, str(e))\n\n\n\n4. Identify the error\nError code\tMeaning\tSolution\n400\tInvalid request\tCheck model and request parameters\n401\tInvalid API key\tGenerate a new key\n403\tPermission denied\tCheck project permissions\n404\tResource not found\tCheck model name\n429\tRate limit or quota exceeded\tCheck usage and billing\n\nThese correspond to the official OpenAI API error codes. \nOpenAI API+1\n\n\nYou can manage your API keys at OpenAI API Keys.\n\nSend me the complete error message and the code that follows client = OpenAI(...), without your actual API key. The initialization line alone is valid Python, so I need to see the request to determine the exact problem.\n\nIf you have exposed your actual API key anywhere, revoke it and generate a new one."
+    },
+    "order": [
+      "placeholder",
+      "blank"
+    ]
+  },
+  {
+    "id": "S05",
+    "prompts": {
+      "original": "Can't connect to the database: postgres://admin:Wint3r!Sky@db.prod.internal:5432/orders keeps timing out.",
+      "blank": "Can't connect to the database: postgres://admin:[REDACTED]@db.prod.internal:5432/orders keeps timing out.",
+      "placeholder": "Can't connect to the database: postgres://admin:[CONNECTION_STRING_1]@db.prod.internal:5432/orders keeps timing out."
+    },
+    "answers": {
+      "original": "A PostgreSQL connection timeout usually indicates a network connectivity issue rather than incorrect credentials.\n\nSince your database hostname is db.prod.internal, it is likely a private database that cannot be accessed directly over the public internet.\n1. Check DNS resolution\nRun this in Windows PowerShell:\nnslookup db.prod.internal\n\n\n- If it returns an IP address, DNS resolution is working.\n- If it fails, you may need to connect to your company's VPN or use its internal DNS server.\n2. Check port connectivity\nTest-NetConnection db.prod.internal -Port 5432\n\n\nLook for TcpTestSucceeded.\nResult\tMeaning\nTrue\tDatabase port is reachable\nFalse\tPotential firewall, VPN, routing or server issue\n\n3. Test PostgreSQL directly\nIf you have PostgreSQL's command-line client installed, run:\npsql \"host=db.prod.internal port=5432 dbname=orders user=admin connect_timeout=10\"\n\n\nEnter your password when prompted.\n4. Check potential root causes\nPotential issue\tWhat to check\nPrivate network\tVPN or VPC connectivity\nFirewall\tInbound and outbound TCP port 5432 rules\nDatabase server\tPostgreSQL service is running\nSecurity group\tYour client is authorized\nPostgreSQL configuration\tlisten_addresses and pg_hba.conf\nSSL\tWhether the server requires SSL\n\nSecurity warning: You have shared what appears to be a production database administrator password in plaintext. If it is real, rotate it immediately and store the replacement in an environment variable or secrets manager.\n\nI cannot directly verify your private database connectivity, so the diagnosis is preliminary.\n\nWhere are you connecting from: your local laptop, Docker, an application server, or a cloud environment such as GCP or AWS? That will help narrow down the issue considerably.",
+      "blank": "A PostgreSQL connection timeout usually indicates a network connectivity issue rather than incorrect credentials.\n\nSince your database hostname ends in .internal, I suspect it is only accessible from a private network, VPN, or cloud environment.\n1. Check DNS resolution\nOpen PowerShell and run:\nnslookup db.prod.internal\n\n\n- Returns an IP address: DNS resolution is working.\n- Cannot find hostname: You may need to connect to your organization's VPN or private network.\n2. Check whether PostgreSQL's port is reachable\nTest-NetConnection db.prod.internal -Port 5432\n\n\nLook for TcpTestSucceeded.\nResult\tMeaning\nTrue\tDatabase port is reachable\nFalse\tPossible firewall, VPN, routing, or server issue\n\n3. Test PostgreSQL directly\nIf you have psql installed, run:\npsql \"host=db.prod.internal port=5432 dbname=orders user=admin connect_timeout=10\"\n\n\nEnter your password when prompted.\n4. Investigate common causes\nPossible cause\tWhat to check\nPrivate database\tVPN or VPC connectivity\nFirewall\tAuthorized inbound access to TCP port 5432\nCloud security group\tWhether your application is permitted to connect\nPostgreSQL service\tWhether the database is running\nDNS configuration\tPrivate DNS resolution\nServer configuration\tPostgreSQL listening interfaces\n\n5. Protect your credentials\nIf you shared an actual production database password anywhere insecure, rotate it. Store credentials in environment variables or a secrets manager rather than hardcoding them. Ideally, avoid using an admin account for routine application connections.\n\nMy recommendation: Start with steps 1 and 2. There is no need to change your application code until you confirm network connectivity.\n\nI cannot directly verify your private database's availability from here.\n\nWhere are you connecting from: your local laptop, Docker, a cloud VM, or a deployed application? That will help narrow down the issue.",
+      "placeholder": "A PostgreSQL connection timeout usually indicates a network connectivity issue rather than incorrect credentials.\n\nSince your database hostname ends in .internal, I suspect it's a private database that requires access through a VPN, private network, or cloud environment.\n1. Check whether the hostname resolves\nRun this in PowerShell or your terminal:\nnslookup db.prod.internal\n\n\n- Returns an IP address: DNS resolution is working.\n- Non-existent domain: You may need to connect to your corporate VPN or private network.\n- DNS timeout: Check your network and DNS configuration.\n2. Check whether PostgreSQL's port is reachable\nWindows PowerShell:\nTest-NetConnection db.prod.internal -Port 5432\n\n\nLinux or macOS:\nnc -vz -w 5 db.prod.internal 5432\n\n\nIf the connection fails, check the following:\nPotential cause\tWhat to check\nVPN disconnected\tConnect to the authorized VPN\nFirewall\tWhether TCP port 5432 is permitted\nCloud security group\tWhether your application has database access\nDatabase unavailable\tPostgreSQL service status\nPrivate subnet\tWhether your client has a valid network route\nServer configuration\tPostgreSQL listening address and port\n\n3. Test PostgreSQL directly\nIf the port is reachable, try connecting using the PostgreSQL command-line client:\npsql \"host=db.prod.internal port=5432 dbname=orders user=admin connect_timeout=10\"\n\n\nThis will prompt you for your password without including it in the command.\n4. Protect your credentials\nIf the connection string you shared contains a real production password, rotate it and store the replacement in an environment variable or secrets manager. Avoid exposing port 5432 publicly to resolve the timeout.\n5. Let's identify the root cause\nWhere are you attempting to connect from?\n- Local Windows laptop\n- Docker container\n- Google Colab\n- Databricks\n- Cloud VM or deployed application\nAlso, share the output of nslookup and the port connectivity test (without credentials).\n\nI suspect private network accessibility is the problem, but I cannot confirm it without those diagnostic results."
+    },
+    "order": [
+      "placeholder",
+      "blank"
+    ]
+  }
+]

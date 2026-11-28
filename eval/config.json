@@ -1,0 +1,9 @@
+{
+  "keywords": [
+    { "term": "Northwind", "type": "CLIENT" },
+    { "term": "Contoso", "type": "CLIENT" },
+    { "term": "Fabrikam", "type": "CLIENT" },
+    { "term": "Project Falcon", "type": "PROJECT" },
+    { "term": "Halcyon", "type": "PROJECT" }
+  ]
+}

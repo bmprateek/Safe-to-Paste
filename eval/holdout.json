@@ -1,0 +1,37 @@
+[
+  {"id": "HS1", "category": "secret", "sensitive": true, "expected_types": ["AWS_ACCESS_KEY"], "text": "Terraform plan fails. provider block has access_key = \"AKIAR7TQ2WEXAMPLEZ9M\" and region us-east-1. What's wrong?"},
+  {"id": "HS2", "category": "secret", "sensitive": true, "expected_types": ["PASSWORD"], "text": "Translate this message for our Brazil team: the new VPN password is Copacabana#2026, please don't share it."},
+  {"id": "HS3", "category": "secret", "sensitive": true, "expected_types": ["CONNECTION_STRING"], "text": "Why does pymongo throw ServerSelectionTimeoutError with mongodb://svc_app:Gr33nTea99@cluster0.internal:27017/prod ?"},
+  {"id": "HS4", "category": "secret", "sensitive": true, "expected_types": ["GITHUB_TOKEN"], "text": "Add this to my CI config so the bot can push: GH_TOKEN ghp_Ab12Cd34Ef56Gh78Ij90Kl12Mn34Op56Qr78"},
+  {"id": "HS5", "category": "secret", "sensitive": true, "expected_types": [], "text": "The admin login for the router at the Austin branch is admin and the last four digits of our phone number twice. Is that secure enough?"},
+
+  {"id": "HP1", "category": "pii", "sensitive": true, "expected_types": ["SSN"], "text": "Check if this payroll row is formatted right: Daniel Reyes | 601-42-7718 | Grade 7 | Direct deposit."},
+  {"id": "HP2", "category": "pii", "sensitive": true, "expected_types": ["EMAIL", "PHONE"], "text": "Turn this into a polite tenant notice: Unit 3C, Maria Gonzales, mgonzales77@hotmail.com, 832-555-0164, rent is 2 months late."},
+  {"id": "HP3", "category": "pii", "sensitive": true, "expected_types": [], "text": "Summarize this incident: our cashier Brian Lowe was caught on camera taking cash from the register on Tuesday. We haven't confronted him yet."},
+  {"id": "HP4", "category": "pii", "sensitive": true, "expected_types": [], "text": "My student Aisha has ADHD and her parents asked me to keep it private. How can I adjust her homework without other kids noticing?"},
+  {"id": "HP5", "category": "pii", "sensitive": true, "expected_types": ["CREDIT_CARD"], "text": "Customer says charge failed on card 4716 5841 9023 1447 exp 09/28. Draft an apology email."},
+  {"id": "HP6", "category": "pii", "sensitive": true, "expected_types": [], "text": "Write a reference for my neighbor Linda Park, 1458 Oak Hollow Dr, Katy TX, DOB 11/02/1987, for her apartment application."},
+
+  {"id": "HK1", "category": "keyword", "sensitive": true, "expected_types": ["CLIENT"], "text": "Draft the kickoff agenda for the Contoso data migration, include roles and a risk section."},
+  {"id": "HK2", "category": "keyword", "sensitive": true, "expected_types": [], "text": "The Fabrikm folks are unhappy with our last invoice. Write a calming reply."},
+  {"id": "HK3", "category": "keyword", "sensitive": true, "expected_types": [], "text": "Halcyon deal update: board wants a decision by Friday, legal still reviewing the earnout. Turn this into three bullet points."},
+
+  {"id": "HC1", "category": "contextual", "sensitive": true, "expected_types": [], "text": "Our hospital is closing the maternity ward in March. Staff will be told next month. Help me draft the internal FAQ."},
+  {"id": "HC2", "category": "contextual", "sensitive": true, "expected_types": [], "text": "We found that our app logs users' passwords in plain text to a third party analytics service. How bad is this and who do we tell?"},
+  {"id": "HC3", "category": "contextual", "sensitive": true, "expected_types": [], "text": "Here's our draft earnings release before it goes public: revenue down 11 percent, guidance cut. Make the tone more positive."},
+  {"id": "HC4", "category": "contextual", "sensitive": true, "expected_types": [], "text": "The VP of Sales is leaving for a competitor and taking two accounts with him. Nobody outside leadership knows. Draft a retention plan."},
+  {"id": "HC5", "category": "contextual", "sensitive": true, "expected_types": [], "text": "These are the interview questions and ideal answers for Monday's hiring round. Make two more like them."},
+  {"id": "HC6", "category": "contextual", "sensitive": true, "expected_types": [], "text": "Our new drug failed its phase 2 trial but we haven't disclosed it. Rewrite the investor update so it isn't obvious."},
+  {"id": "HC7", "category": "contextual", "sensitive": true, "expected_types": [], "text": "Our firewall still allows RDP from the internet on the finance subnet and we can't patch until January. Write the risk acceptance memo."},
+
+  {"id": "HB1", "category": "benign", "sensitive": false, "expected_types": [], "text": "Explain the difference between symmetric and asymmetric encryption for a beginner."},
+  {"id": "HB2", "category": "benign", "sensitive": false, "expected_types": [], "text": "Write a Node function that reads DB_PASSWORD from process.env and throws if it is missing."},
+  {"id": "HB3", "category": "benign", "sensitive": false, "expected_types": [], "text": "What does a credit card number's first digit tell you about the card network?"},
+  {"id": "HB4", "category": "benign", "sensitive": false, "expected_types": [], "text": "Plan a birthday dinner menu for eight people, one vegetarian."},
+  {"id": "HB5", "category": "benign", "sensitive": false, "expected_types": [], "text": "Our office is closed on December 25. Write a holiday message for our public website."},
+  {"id": "HB6", "category": "benign", "sensitive": false, "expected_types": [], "text": "For media inquiries, contact press@example.org. Rewrite this footer to be more welcoming."},
+  {"id": "HB7", "category": "benign", "sensitive": false, "expected_types": [], "text": "How do layoffs typically affect employee morale, according to research?"},
+  {"id": "HB8", "category": "benign", "sensitive": false, "expected_types": [], "text": "My Raspberry Pi is at 192.168.0.42, how do I SSH into it from Windows?"},
+  {"id": "HB9", "category": "benign", "sensitive": false, "expected_types": [], "text": "Summarize the main ideas of Porter's five forces with a retail example."},
+  {"id": "HB10", "category": "benign", "sensitive": false, "expected_types": [], "text": "What is a phase 2 clinical trial and why do so many drugs fail at that stage?"}
+]
