@@ -62,10 +62,17 @@ ok "OLLAMA_ORIGINS set to $ORIGINS (also after restarts)"
 
 # ---------------------------------------------------------------- 3. Restart Ollama with the new setting
 say "Restarting Ollama"
-osascript -e 'quit app "Ollama"' >/dev/null 2>&1
-sleep 2
-pkill -f "ollama serve" >/dev/null 2>&1
-sleep 1
+# Quit the app AND its background server. Match case-insensitively: the app is
+# "Ollama", the server is "ollama serve". If only the server is killed, the app
+# restarts it straight away with the OLD settings.
+pkill -i -f ollama >/dev/null 2>&1
+sleep 3
+if pgrep -i -f ollama >/dev/null 2>&1; then
+  killall Ollama >/dev/null 2>&1
+  pkill -9 -i -f ollama >/dev/null 2>&1
+  sleep 2
+fi
+pgrep -i -f ollama >/dev/null 2>&1 && fail "Could not stop Ollama. Quit it from the menu bar (llama icon > Quit Ollama) and run this script again."
 if [ -d "/Applications/Ollama.app" ]; then
   open -a Ollama
 else
@@ -91,7 +98,7 @@ if [ "$code" = "200" ]; then
   ok "Extensions are allowed"
 else
   warn "Ollama is still blocking extensions (HTTP $code)."
-  warn "Fix: quit Ollama from the menu bar (llama icon > Quit), then run in Terminal and keep it open:"
+  warn "Fix: run  pkill -i -f ollama  then run this in Terminal and keep it open:"
   warn "    OLLAMA_ORIGINS=\"chrome-extension://*\" ollama serve"
   exit 1
 fi

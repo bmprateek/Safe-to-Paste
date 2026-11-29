@@ -114,7 +114,10 @@ Open Settings and list one per line, `Name | CLIENT` or `Name | PROJECT`. The ex
 **"Ollama blocks extensions" after running setup**
 An old Ollama process is still running with the old settings. Restart the computer, or start Ollama manually and keep the window open:
 - Windows (PowerShell): `$env:OLLAMA_ORIGINS="chrome-extension://*"; ollama serve`
-- Mac (Terminal, after quitting Ollama from the menu bar): `OLLAMA_ORIGINS="chrome-extension://*" ollama serve`
+- Mac (Terminal): first stop every Ollama process with `pkill -i -f ollama` (quitting from the menu bar alone is not always enough; the app restarts its server with the old settings), then run `OLLAMA_ORIGINS="chrome-extension://*" ollama serve` and keep that window open
+
+**"address already in use" on Mac**
+Ollama is already running. Stop it fully with `pkill -i -f ollama`, wait a few seconds, then try again.
 
 **Red banner "Safe to Paste was updated or restarted"**
 The extension was reloaded while ChatGPT was open. Refresh the page (F5 / Cmd+R).
