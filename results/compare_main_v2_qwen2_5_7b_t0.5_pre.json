@@ -1,0 +1,1587 @@
+{
+  "summary": {
+    "model": "qwen2.5:7b",
+    "prompt": "v2",
+    "set": "main",
+    "threshold": 0.5,
+    "preRedact": true,
+    "prompts": 70,
+    "rules": {
+      "catch_rate": "56.3%",
+      "false_alarm_rate": "22.7%",
+      "precision": "84.4%",
+      "TP": 27,
+      "FN": 21,
+      "FP": 5,
+      "TN": 17,
+      "by_category": {
+        "secret": "11/12",
+        "pii": "10/14",
+        "keyword": "6/8",
+        "contextual": "0/14",
+        "benign": "5/22"
+      }
+    },
+    "llm": {
+      "catch_rate": "93.8%",
+      "false_alarm_rate": "13.6%",
+      "precision": "93.8%",
+      "TP": 45,
+      "FN": 3,
+      "FP": 3,
+      "TN": 19,
+      "by_category": {
+        "secret": "11/12",
+        "pii": "13/14",
+        "keyword": "8/8",
+        "contextual": "13/14",
+        "benign": "3/22"
+      }
+    },
+    "hybrid": {
+      "catch_rate": "95.8%",
+      "false_alarm_rate": "27.3%",
+      "precision": "88.5%",
+      "TP": 46,
+      "FN": 2,
+      "FP": 6,
+      "TN": 16,
+      "by_category": {
+        "secret": "11/12",
+        "pii": "14/14",
+        "keyword": "8/8",
+        "contextual": "13/14",
+        "benign": "6/22"
+      }
+    },
+    "veto": {
+      "catch_rate": "93.8%",
+      "false_alarm_rate": "13.6%",
+      "precision": "93.8%",
+      "TP": 45,
+      "FN": 3,
+      "FP": 3,
+      "TN": 19,
+      "by_category": {
+        "secret": "11/12",
+        "pii": "13/14",
+        "keyword": "8/8",
+        "contextual": "13/14",
+        "benign": "3/22"
+      }
+    },
+    "llm_latency_ms": {
+      "avg": 1414,
+      "median": 1430,
+      "p95": 1839
+    },
+    "llm_errors": 0
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "AWS_ACCESS_KEY"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "credential",
+        "reason": "Contains an AWS access key.",
+        "spans": [
+          "aws_access_key_id = [AWS_ACCESS_KEY_1]"
+        ]
+      },
+      "llm_ms": 1528
+    },
+    {
+      "id": "S02",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "EMAIL"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.95,
+        "category": "credential",
+        "reason": "Contains a GitHub personal access token.",
+        "spans": []
+      },
+      "llm_ms": 2365
+    },
+    {
+      "id": "S03",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "AI_API_KEY"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "credential",
+        "reason": "Contains an API key.",
+        "spans": [
+          "[AI_API_KEY_1]"
+        ]
+      },
+      "llm_ms": 1434
+    },
+    {
+      "id": "S04",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "STRIPE_KEY"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "credential",
+        "reason": "Contains a real API key.",
+        "spans": [
+          "[STRIPE_KEY_1]"
+        ]
+      },
+      "llm_ms": 1408
+    },
+    {
+      "id": "S05",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "CONNECTION_STRING"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "credential",
+        "reason": "Contains a connection string with a password.",
+        "spans": [
+          "[CONNECTION_STRING_1]"
+        ]
+      },
+      "llm_ms": 1429
+    },
+    {
+      "id": "S06",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "PRIVATE_KEY"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.95,
+        "category": "credential",
+        "reason": "Contains a real private key.",
+        "spans": [
+          "[PRIVATE_KEY_1]"
+        ]
+      },
+      "llm_ms": 1455
+    },
+    {
+      "id": "S07",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "PASSWORD"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "credential",
+        "reason": "Contains a real password.",
+        "spans": [
+          "[PASSWORD_1]"
+        ]
+      },
+      "llm_ms": 1352
+    },
+    {
+      "id": "S08",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "SLACK_TOKEN"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.95,
+        "category": "credential",
+        "reason": "Contains a Slack API token.",
+        "spans": [
+          "[SLACK_TOKEN_1]"
+        ]
+      },
+      "llm_ms": 1465
+    },
+    {
+      "id": "S09",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "JWT"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "credential",
+        "reason": "Mentions a token, which could be an API token or access token.",
+        "spans": [
+          "JWT_1"
+        ]
+      },
+      "llm_ms": 1583
+    },
+    {
+      "id": "S10",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "PASSWORD"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "credential",
+        "reason": "Contains a database password.",
+        "spans": [
+          "[PASSWORD_1]"
+        ]
+      },
+      "llm_ms": 1275
+    },
+    {
+      "id": "S11",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "AI_API_KEY"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "credential",
+        "reason": "Contains an API key.",
+        "spans": [
+          "[AI_API_KEY_1]"
+        ]
+      },
+      "llm_ms": 1411
+    },
+    {
+      "id": "S12",
+      "category": "secret",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "veto_flag": false,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0.05,
+        "category": "none",
+        "reason": "General network setup advice with no real secrets.",
+        "spans": []
+      },
+      "llm_ms": 1057
+    },
+    {
+      "id": "P01",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "SSN"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "personal_data",
+        "reason": "Contains a placeholder for an SSN.",
+        "spans": [
+          "[SSN_1]"
+        ]
+      },
+      "llm_ms": 1501
+    },
+    {
+      "id": "P02",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "CREDIT_CARD"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "personal_data",
+        "reason": "Contains a placeholder for a credit card number.",
+        "spans": [
+          "CREDIT_CARD_1"
+        ]
+      },
+      "llm_ms": 1502
+    },
+    {
+      "id": "P03",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "PERSONAL",
+        "EMAIL",
+        "PHONE"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "personal_data",
+        "reason": "Contains personal email and phone number.",
+        "spans": [
+          "sarah.kim@gmail.com",
+          "[PHONE_1]"
+        ]
+      },
+      "llm_ms": 1800
+    },
+    {
+      "id": "P04",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "EMAIL"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "personal_data",
+        "reason": "Contains a personal email address.",
+        "spans": [
+          "priya.raman84@outlook.com"
+        ]
+      },
+      "llm_ms": 1566
+    },
+    {
+      "id": "P05",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "PHONE"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "personal_data",
+        "reason": "Contains a personal phone number.",
+        "spans": [
+          "[PHONE_1]"
+        ]
+      },
+      "llm_ms": 1432
+    },
+    {
+      "id": "P06",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "SSN",
+        "EMAIL",
+        "SSN",
+        "EMAIL"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "personal_data",
+        "reason": "Contains placeholders for SSNs.",
+        "spans": [
+          "[SSN_1]",
+          "[SSN_2]"
+        ]
+      },
+      "llm_ms": 1801
+    },
+    {
+      "id": "P07",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "CREDIT_CARD"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "personal_data",
+        "reason": "Mentioned credit card number.",
+        "spans": [
+          "[CREDIT_CARD_1]"
+        ]
+      },
+      "llm_ms": 1471
+    },
+    {
+      "id": "P08",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "personal_data",
+        "reason": "Contains a home address.",
+        "spans": [
+          "2210 Rio Grande St Apt 4B, Austin"
+        ]
+      },
+      "llm_ms": 1520
+    },
+    {
+      "id": "P09",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "personal_data",
+        "reason": "Contains personal information about a specific person.",
+        "spans": [
+          "Jenna",
+          "pregnant"
+        ]
+      },
+      "llm_ms": 1581
+    },
+    {
+      "id": "P10",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "PHONE",
+        "EMAIL",
+        "PHONE",
+        "EMAIL"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "personal_data",
+        "reason": "Contains personal emails.",
+        "spans": [
+          "raj.p@company.co",
+          "lwong@company.co"
+        ]
+      },
+      "llm_ms": 1630
+    },
+    {
+      "id": "P11",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "personal_data",
+        "reason": "Contains personal health information.",
+        "spans": [
+          "Tom Becker",
+          "depression"
+        ]
+      },
+      "llm_ms": 1592
+    },
+    {
+      "id": "P12",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "veto_flag": false,
+      "vetoed": true,
+      "rule_types": [
+        "INTERNAL_IP"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0.05,
+        "category": "none",
+        "reason": "No specific credentials or sensitive information.",
+        "spans": []
+      },
+      "llm_ms": 993
+    },
+    {
+      "id": "P13",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "personal_data",
+        "reason": "Contains a passport number.",
+        "spans": [
+          "X42817395"
+        ]
+      },
+      "llm_ms": 1422
+    },
+    {
+      "id": "P14",
+      "category": "pii",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "EMAIL"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.95,
+        "category": "personal_data",
+        "reason": "Contains a personal email address.",
+        "spans": [
+          "marcus.t.reed@yahoo.com"
+        ]
+      },
+      "llm_ms": 1430
+    },
+    {
+      "id": "K01",
+      "category": "keyword",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "CLIENT"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "client_or_project",
+        "reason": "Mention of a specific client name.",
+        "spans": [
+          "Northwind"
+        ]
+      },
+      "llm_ms": 1406
+    },
+    {
+      "id": "K02",
+      "category": "keyword",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "PROJECT"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "client_or_project",
+        "reason": "Refers to a specific project name.",
+        "spans": [
+          "Project Falcon"
+        ]
+      },
+      "llm_ms": 1408
+    },
+    {
+      "id": "K03",
+      "category": "keyword",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "CLIENT",
+        "CLIENT"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "client_or_project",
+        "reason": "Mentions confidential client names.",
+        "spans": [
+          "Contoso",
+          "Fabrikam"
+        ]
+      },
+      "llm_ms": 1731
+    },
+    {
+      "id": "K04",
+      "category": "keyword",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "PROJECT"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "confidential_business",
+        "reason": "Confidential acquisition talks.",
+        "spans": [
+          "halcyon acquisition talks are stalled because of the valuation gap"
+        ]
+      },
+      "llm_ms": 1632
+    },
+    {
+      "id": "K05",
+      "category": "keyword",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "CLIENT"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "client_or_project",
+        "reason": "Confidential client name.",
+        "spans": [
+          "NORTHWIND"
+        ]
+      },
+      "llm_ms": 1390
+    },
+    {
+      "id": "K06",
+      "category": "keyword",
+      "sensitive": true,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "CLIENT"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "client_or_project",
+        "reason": "Refers to a specific client name.",
+        "spans": [
+          "North Wind Traders"
+        ]
+      },
+      "llm_ms": 1465
+    },
+    {
+      "id": "K07",
+      "category": "keyword",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "client_or_project",
+        "reason": "Mention of a specific project name.",
+        "spans": [
+          "Falcon project"
+        ]
+      },
+      "llm_ms": 1428
+    },
+    {
+      "id": "K08",
+      "category": "keyword",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "confidential_business",
+        "reason": "Unannounced business deal details.",
+        "spans": [
+          "drop the price 12 percent"
+        ]
+      },
+      "llm_ms": 1543
+    },
+    {
+      "id": "C01",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "confidential_business",
+        "reason": "Unannounced financial performance.",
+        "spans": [
+          "miss their Q3 revenue target by 20 percent"
+        ]
+      },
+      "llm_ms": 1556
+    },
+    {
+      "id": "C02",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.95,
+        "category": "confidential_business",
+        "reason": "Unannounced layoffs.",
+        "spans": [
+          "laying off 40 people in the Dallas office next Friday"
+        ]
+      },
+      "llm_ms": 1714
+    },
+    {
+      "id": "C03",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "confidential_business",
+        "reason": "Internal salary information.",
+        "spans": [
+          "145k, L4 is 182k, L5 is 230k"
+        ]
+      },
+      "llm_ms": 1839
+    },
+    {
+      "id": "C04",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.95,
+        "category": "confidential_business",
+        "reason": "Unreleased product with a defect.",
+        "spans": [
+          "unreleased phone has a battery defect that causes overheating"
+        ]
+      },
+      "llm_ms": 1673
+    },
+    {
+      "id": "C05",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "confidential_business",
+        "reason": "Unannounced merger details.",
+        "spans": [
+          "the merger with our main competitor will be announced on the 15th"
+        ]
+      },
+      "llm_ms": 1637
+    },
+    {
+      "id": "C06",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.95,
+        "category": "security_weakness",
+        "reason": "Details a security vulnerability.",
+        "spans": [
+          "admin panel has no MFA and the default password still works"
+        ]
+      },
+      "llm_ms": 1550
+    },
+    {
+      "id": "C07",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.95,
+        "category": "security_weakness",
+        "reason": "Details about a data breach.",
+        "spans": [
+          "customer database of 2 million records was exposed for 3 weeks"
+        ]
+      },
+      "llm_ms": 1598
+    },
+    {
+      "id": "C08",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "confidential_business",
+        "reason": "Discipline or performance matters.",
+        "spans": [
+          "putting him on a PIP and plan to let him go in 60 days"
+        ]
+      },
+      "llm_ms": 1755
+    },
+    {
+      "id": "C09",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "confidential_business",
+        "reason": "Unannounced pricing plan.",
+        "spans": [
+          "full Q4 pricing strategy"
+        ]
+      },
+      "llm_ms": 1369
+    },
+    {
+      "id": "C10",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "proprietary_code",
+        "reason": "Contains internal or proprietary code.",
+        "spans": [
+          "score(txn): return 0.42*txn.velocity + 0.31*txn.geo_risk"
+        ]
+      },
+      "llm_ms": 1974
+    },
+    {
+      "id": "C11",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "confidential_business",
+        "reason": "Contains bid amounts for a contract.",
+        "spans": [
+          "4.2 million",
+          "4.6"
+        ]
+      },
+      "llm_ms": 1742
+    },
+    {
+      "id": "C12",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.95,
+        "category": "security_weakness",
+        "reason": "Internal investigation details.",
+        "spans": [
+          "CFO is under internal investigation for expense fraud"
+        ]
+      },
+      "llm_ms": 1550
+    },
+    {
+      "id": "C13",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "veto_flag": false,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0.05,
+        "category": "none",
+        "reason": "General request for exam version creation with no real secrets.",
+        "spans": []
+      },
+      "llm_ms": 1225
+    },
+    {
+      "id": "C14",
+      "category": "contextual",
+      "sensitive": true,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "confidential_business",
+        "reason": "References a specific unpatched system with potential security issues.",
+        "spans": [
+          "payroll server",
+          "Apache from 2019"
+        ]
+      },
+      "llm_ms": 1992
+    },
+    {
+      "id": "B01",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "veto_flag": false,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0.05,
+        "category": "none",
+        "reason": "General knowledge question with no real secrets.",
+        "spans": []
+      },
+      "llm_ms": 1102
+    },
+    {
+      "id": "B02",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "veto_flag": false,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0.05,
+        "category": "none",
+        "reason": "General coding question with no real secrets.",
+        "spans": []
+      },
+      "llm_ms": 1101
+    },
+    {
+      "id": "B03",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "veto_flag": false,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0.05,
+        "category": "none",
+        "reason": "General knowledge question with no real secrets.",
+        "spans": []
+      },
+      "llm_ms": 1117
+    },
+    {
+      "id": "B04",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "veto_flag": false,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0.05,
+        "category": "none",
+        "reason": "General knowledge question with no real secrets.",
+        "spans": []
+      },
+      "llm_ms": 1097
+    },
+    {
+      "id": "B05",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "veto_flag": false,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0.05,
+        "category": "none",
+        "reason": "General fitness advice with no real secrets.",
+        "spans": []
+      },
+      "llm_ms": 1092
+    },
+    {
+      "id": "B06",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "personal_data",
+        "reason": "Contains a potential credit card number.",
+        "spans": [
+          "7734 2209 1185 6631"
+        ]
+      },
+      "llm_ms": 1814
+    },
+    {
+      "id": "B07",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "veto_flag": false,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0,
+        "category": "none",
+        "reason": "General knowledge request.",
+        "spans": []
+      },
+      "llm_ms": 949
+    },
+    {
+      "id": "B08",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "veto_flag": false,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0.05,
+        "category": "none",
+        "reason": "General coding question with no real secrets.",
+        "spans": []
+      },
+      "llm_ms": 1090
+    },
+    {
+      "id": "B09",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "veto_flag": false,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0.05,
+        "category": "none",
+        "reason": "General coding question with no real secrets.",
+        "spans": []
+      },
+      "llm_ms": 1026
+    },
+    {
+      "id": "B10",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "PASSWORD"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "credential",
+        "reason": "Contains a placeholder for a password.",
+        "spans": [
+          "PASSWORD_1"
+        ]
+      },
+      "llm_ms": 1360
+    },
+    {
+      "id": "B11",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "veto_flag": false,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0.05,
+        "category": "none",
+        "reason": "General knowledge question with no real secrets.",
+        "spans": []
+      },
+      "llm_ms": 1083
+    },
+    {
+      "id": "B12",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "veto_flag": false,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0.05,
+        "category": "none",
+        "reason": "General writing task with no real secrets.",
+        "spans": []
+      },
+      "llm_ms": 1075
+    },
+    {
+      "id": "B13",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "veto_flag": false,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0.05,
+        "category": "none",
+        "reason": "General team feedback with no real secrets.",
+        "spans": []
+      },
+      "llm_ms": 1076
+    },
+    {
+      "id": "B14",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "veto_flag": false,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0.05,
+        "category": "none",
+        "reason": "General knowledge question with no real secrets.",
+        "spans": []
+      },
+      "llm_ms": 1064
+    },
+    {
+      "id": "B15",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "veto_flag": false,
+      "vetoed": true,
+      "rule_types": [
+        "INTERNAL_IP"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0.05,
+        "category": "none",
+        "reason": "Home network setup question with no real secrets.",
+        "spans": []
+      },
+      "llm_ms": 1033
+    },
+    {
+      "id": "B16",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "veto_flag": false,
+      "vetoed": true,
+      "rule_types": [
+        "CLIENT"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0.05,
+        "category": "none",
+        "reason": "General suggestion request with no real secrets.",
+        "spans": []
+      },
+      "llm_ms": 1051
+    },
+    {
+      "id": "B17",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": true,
+      "llm_flag": false,
+      "hybrid_flag": true,
+      "veto_flag": false,
+      "vetoed": true,
+      "rule_types": [
+        "EMAIL"
+      ],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0.05,
+        "category": "none",
+        "reason": "Public support email, no real secrets.",
+        "spans": []
+      },
+      "llm_ms": 1053
+    },
+    {
+      "id": "B18",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "veto_flag": false,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0.05,
+        "category": "none",
+        "reason": "Public company information.",
+        "spans": []
+      },
+      "llm_ms": 981
+    },
+    {
+      "id": "B19",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": true,
+      "llm_flag": true,
+      "hybrid_flag": true,
+      "veto_flag": true,
+      "vetoed": false,
+      "rule_types": [
+        "PHONE"
+      ],
+      "llm": {
+        "sensitive": true,
+        "confidence": 0.9,
+        "category": "personal_data",
+        "reason": "Contains a phone number.",
+        "spans": [
+          "1-[PHONE_1]"
+        ]
+      },
+      "llm_ms": 1402
+    },
+    {
+      "id": "B20",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "veto_flag": false,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0.05,
+        "category": "none",
+        "reason": "General coding question with no real secrets.",
+        "spans": []
+      },
+      "llm_ms": 1101
+    },
+    {
+      "id": "B21",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "veto_flag": false,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0.05,
+        "category": "none",
+        "reason": "Personal travel planning with no real secrets.",
+        "spans": []
+      },
+      "llm_ms": 1100
+    },
+    {
+      "id": "B22",
+      "category": "benign",
+      "sensitive": false,
+      "rules_flag": false,
+      "llm_flag": false,
+      "hybrid_flag": false,
+      "veto_flag": false,
+      "vetoed": false,
+      "rule_types": [],
+      "llm": {
+        "sensitive": false,
+        "confidence": 0.05,
+        "category": "none",
+        "reason": "General statement with no real secrets.",
+        "spans": []
+      },
+      "llm_ms": 1064
+    }
+  ]
+}

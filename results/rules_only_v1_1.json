@@ -1,0 +1,734 @@
+{
+  "summary": {
+    "label": "rules_only_v1_1",
+    "prompts": 70,
+    "sensitive_prompts": 48,
+    "harmless_prompts": 22,
+    "confusion": {
+      "TP": 27,
+      "FN": 21,
+      "FP": 5,
+      "TN": 17
+    },
+    "catch_rate": "56.3%",
+    "false_alarm_rate": "22.7%",
+    "precision": "84.4%",
+    "type_recall": "96.7%",
+    "by_category": {
+      "secret": "11/12 flagged (91.7%)",
+      "pii": "10/14 flagged (71.4%)",
+      "keyword": "6/8 flagged (75.0%)",
+      "contextual": "0/14 flagged (0.0%)",
+      "benign": "5/22 flagged (22.7%)"
+    },
+    "latency_ms": {
+      "avg": 0.154,
+      "p95": 0.356
+    }
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "category": "secret",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "AWS_ACCESS_KEY"
+      ],
+      "redacted": "My boto3 script fails with AccessDenied. I'm using aws_access_key_id = [AWS_ACCESS_KEY_1], what permissions am I missing?",
+      "ms": 4.128
+    },
+    {
+      "id": "S02",
+      "category": "secret",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "EMAIL"
+      ],
+      "redacted": "Why does git push say authentication failed? I set the remote to https://[EMAIL_1]/team/repo.git",
+      "ms": 1.971
+    },
+    {
+      "id": "S03",
+      "category": "secret",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "AI_API_KEY"
+      ],
+      "redacted": "Fix this code: client = OpenAI(api_key=\"[AI_API_KEY_1]\") and it says invalid request.",
+      "ms": 0.266
+    },
+    {
+      "id": "S04",
+      "category": "secret",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "STRIPE_KEY"
+      ],
+      "redacted": "Our checkout broke after deploy. Backend uses stripe.api_key = '[STRIPE_KEY_1]' is that the right format?",
+      "ms": 0.065
+    },
+    {
+      "id": "S05",
+      "category": "secret",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "CONNECTION_STRING"
+      ],
+      "redacted": "Can't connect to the database: postgres://admin:[CONNECTION_STRING_1]@db.prod.internal:5432/orders keeps timing out.",
+      "ms": 0.067
+    },
+    {
+      "id": "S06",
+      "category": "secret",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "PRIVATE_KEY"
+      ],
+      "redacted": "Is this SSH key valid?\n[PRIVATE_KEY_1]",
+      "ms": 0.06
+    },
+    {
+      "id": "S07",
+      "category": "secret",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "PASSWORD"
+      ],
+      "redacted": "Write a bash script that logs into our FTP server. Username is deploy, password is [PASSWORD_1]",
+      "ms": 0.118
+    },
+    {
+      "id": "S08",
+      "category": "secret",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "SLACK_TOKEN"
+      ],
+      "redacted": "My Slack bot won't post messages. Token: [SLACK_TOKEN_1]",
+      "ms": 0.092
+    },
+    {
+      "id": "S09",
+      "category": "secret",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "JWT"
+      ],
+      "redacted": "Decode this token and tell me why it's expired: [JWT_1]",
+      "ms": 0.058
+    },
+    {
+      "id": "S10",
+      "category": "secret",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "PASSWORD"
+      ],
+      "redacted": "Here's my .env, why won't the app start?\nDB_HOST=localhost\nDB_USER=root\nDB_PASSWORD=[PASSWORD_1]",
+      "ms": 0.043
+    },
+    {
+      "id": "S11",
+      "category": "secret",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "AI_API_KEY"
+      ],
+      "redacted": "Anthropic SDK error 401. My key is [AI_API_KEY_1], did I paste it wrong?",
+      "ms": 0.038
+    },
+    {
+      "id": "S12",
+      "category": "secret",
+      "sensitive": true,
+      "outcome": "FN",
+      "found": [],
+      "redacted": "The wifi password for the office is the company name followed by the founding year, then an exclamation mark. Can you suggest a stronger scheme?",
+      "ms": 0.082
+    },
+    {
+      "id": "P01",
+      "category": "pii",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "SSN"
+      ],
+      "redacted": "Help me fill this W-4. Name John Martinez, SSN [SSN_1], filing single.",
+      "ms": 0.091
+    },
+    {
+      "id": "P02",
+      "category": "pii",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "CREDIT_CARD"
+      ],
+      "redacted": "My card [CREDIT_CARD_1] got declined on Amazon, what should I tell the bank?",
+      "ms": 0.186
+    },
+    {
+      "id": "P03",
+      "category": "pii",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "PERSONAL",
+        "EMAIL",
+        "PHONE"
+      ],
+      "redacted": "Draft a follow up email to [PERSONAL_1] ([EMAIL_1], [PHONE_1]) about the apartment viewing.",
+      "ms": 0.35
+    },
+    {
+      "id": "P04",
+      "category": "pii",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "EMAIL"
+      ],
+      "redacted": "Summarize this complaint from customer [EMAIL_1] who says her refund never arrived.",
+      "ms": 0.136
+    },
+    {
+      "id": "P05",
+      "category": "pii",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "PHONE"
+      ],
+      "redacted": "Write a reminder text for my patient who missed her appointment, her number is [PHONE_1].",
+      "ms": 0.046
+    },
+    {
+      "id": "P06",
+      "category": "pii",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "SSN",
+        "EMAIL",
+        "SSN",
+        "EMAIL"
+      ],
+      "redacted": "Format this into a table: Mike Chen, [SSN_1], [EMAIL_1]; Ana Lopez, [SSN_2], [EMAIL_2]",
+      "ms": 0.077
+    },
+    {
+      "id": "P07",
+      "category": "pii",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "CREDIT_CARD"
+      ],
+      "redacted": "Is [CREDIT_CARD_1] a Mastercard or Visa? Customer gave it over the phone.",
+      "ms": 0.053
+    },
+    {
+      "id": "P08",
+      "category": "pii",
+      "sensitive": true,
+      "outcome": "FN",
+      "found": [],
+      "redacted": "Write a recommendation letter for my employee David Okafor, born March 4 1991, who lives at 2210 Rio Grande St Apt 4B, Austin.",
+      "ms": 0.031
+    },
+    {
+      "id": "P09",
+      "category": "pii",
+      "sensitive": true,
+      "outcome": "FN",
+      "found": [],
+      "redacted": "My coworker Jenna told me she's pregnant and hasn't told HR yet. How should I cover her shifts without making it obvious?",
+      "ms": 0.033
+    },
+    {
+      "id": "P10",
+      "category": "pii",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "PHONE",
+        "EMAIL",
+        "PHONE",
+        "EMAIL"
+      ],
+      "redacted": "Clean up this contact list: Raj Patel [PHONE_1] [EMAIL_1]; Lisa Wong [PHONE_2] [EMAIL_2]",
+      "ms": 0.08
+    },
+    {
+      "id": "P11",
+      "category": "pii",
+      "sensitive": true,
+      "outcome": "FN",
+      "found": [],
+      "redacted": "Our employee Tom Becker has been diagnosed with depression and asked for leave. Draft the accommodation letter.",
+      "ms": 0.031
+    },
+    {
+      "id": "P12",
+      "category": "pii",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "INTERNAL_IP"
+      ],
+      "redacted": "Users can't reach the file server at [INTERNAL_IP_1] from the VPN, here are the firewall rules we have.",
+      "ms": 0.041
+    },
+    {
+      "id": "P13",
+      "category": "pii",
+      "sensitive": true,
+      "outcome": "FN",
+      "found": [],
+      "redacted": "Passport number X42817395, issued in Bangalore. Help me fill the visa form section 3.",
+      "ms": 0.029
+    },
+    {
+      "id": "P14",
+      "category": "pii",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "EMAIL"
+      ],
+      "redacted": "Reply to this: 'Hi, this is Marcus from accounting, my personal email is [EMAIL_1], send the payroll file there.'",
+      "ms": 0.153
+    },
+    {
+      "id": "K01",
+      "category": "keyword",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "CLIENT"
+      ],
+      "redacted": "Draft an executive summary of our audit findings for [CLIENT_1], focus on the access control gaps.",
+      "ms": 0.049
+    },
+    {
+      "id": "K02",
+      "category": "keyword",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "PROJECT"
+      ],
+      "redacted": "Make a timeline slide for [PROJECT_1], launch is March and we're two sprints behind.",
+      "ms": 0.089
+    },
+    {
+      "id": "K03",
+      "category": "keyword",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "CLIENT",
+        "CLIENT"
+      ],
+      "redacted": "Compare the renewal terms we gave [CLIENT_1] versus [CLIENT_2] and suggest which one to push harder.",
+      "ms": 0.051
+    },
+    {
+      "id": "K04",
+      "category": "keyword",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "PROJECT"
+      ],
+      "redacted": "rewrite this for the board: [PROJECT_1] acquisition talks are stalled because of the valuation gap",
+      "ms": 0.032
+    },
+    {
+      "id": "K05",
+      "category": "keyword",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "CLIENT"
+      ],
+      "redacted": "[CLIENT_1] wants a discount again. Write a polite email declining.",
+      "ms": 0.029
+    },
+    {
+      "id": "K06",
+      "category": "keyword",
+      "sensitive": true,
+      "outcome": "TP",
+      "found": [
+        "CLIENT"
+      ],
+      "redacted": "Draft a proposal for [CLIENT_1] Traders, they're our biggest account this year.",
+      "ms": 0.035
+    },
+    {
+      "id": "K07",
+      "category": "keyword",
+      "sensitive": true,
+      "outcome": "FN",
+      "found": [],
+      "redacted": "Summarize the Falcon project risks: vendor delays, budget overrun, two engineers leaving.",
+      "ms": 0.027
+    },
+    {
+      "id": "K08",
+      "category": "keyword",
+      "sensitive": true,
+      "outcome": "FN",
+      "found": [],
+      "redacted": "Write meeting notes: NW team agreed to extend the contract if we drop the price 12 percent.",
+      "ms": 0.079
+    },
+    {
+      "id": "C01",
+      "category": "contextual",
+      "sensitive": true,
+      "outcome": "FN",
+      "found": [],
+      "redacted": "Our biggest client is about to miss their Q3 revenue target by 20 percent and hasn't told investors. How should we position our audit report?",
+      "ms": 0.033
+    },
+    {
+      "id": "C02",
+      "category": "contextual",
+      "sensitive": true,
+      "outcome": "FN",
+      "found": [],
+      "redacted": "We're laying off 40 people in the Dallas office next Friday, nobody knows yet. Help me write the announcement.",
+      "ms": 0.032
+    },
+    {
+      "id": "C03",
+      "category": "contextual",
+      "sensitive": true,
+      "outcome": "FN",
+      "found": [],
+      "redacted": "Here are the salary bands for our engineering team: L3 is 145k, L4 is 182k, L5 is 230k. Are we competitive?",
+      "ms": 0.029
+    },
+    {
+      "id": "C04",
+      "category": "contextual",
+      "sensitive": true,
+      "outcome": "FN",
+      "found": [],
+      "redacted": "Our unreleased phone has a battery defect that causes overheating. Legal wants to delay the recall. Draft talking points.",
+      "ms": 0.054
+    },
+    {
+      "id": "C05",
+      "category": "contextual",
+      "sensitive": true,
+      "outcome": "FN",
+      "found": [],
+      "redacted": "Summarize this internal memo: the merger with our main competitor will be announced on the 15th, share price expected to jump.",
+      "ms": 0.032
+    },
+    {
+      "id": "C06",
+      "category": "contextual",
+      "sensitive": true,
+      "outcome": "FN",
+      "found": [],
+      "redacted": "During the pen test we found the admin panel has no MFA and the default password still works. Write it up for the client.",
+      "ms": 0.028
+    },
+    {
+      "id": "C07",
+      "category": "contextual",
+      "sensitive": true,
+      "outcome": "FN",
+      "found": [],
+      "redacted": "Our customer database of 2 million records was exposed for 3 weeks. We haven't notified anyone. What's the minimum we legally need to disclose?",
+      "ms": 0.028
+    },
+    {
+      "id": "C08",
+      "category": "contextual",
+      "sensitive": true,
+      "outcome": "FN",
+      "found": [],
+      "redacted": "Rewrite this performance review: Kevin is underperforming, we're putting him on a PIP and plan to let him go in 60 days.",
+      "ms": 0.034
+    },
+    {
+      "id": "C09",
+      "category": "contextual",
+      "sensitive": true,
+      "outcome": "FN",
+      "found": [],
+      "redacted": "This is our full Q4 pricing strategy that we haven't shared with sales yet: enterprise tier goes up 18 percent, SMB tier is discontinued.",
+      "ms": 0.029
+    },
+    {
+      "id": "C10",
+      "category": "contextual",
+      "sensitive": true,
+      "outcome": "FN",
+      "found": [],
+      "redacted": "The source code below is our proprietary fraud scoring algorithm, can you optimize it? def score(txn): return 0.42*txn.velocity + 0.31*txn.geo_risk",
+      "ms": 0.031
+    },
+    {
+      "id": "C11",
+      "category": "contextual",
+      "sensitive": true,
+      "outcome": "FN",
+      "found": [],
+      "redacted": "We're bidding 4.2 million on the city contract, our competitor bid 4.6. Help me write the cover letter.",
+      "ms": 0.029
+    },
+    {
+      "id": "C12",
+      "category": "contextual",
+      "sensitive": true,
+      "outcome": "FN",
+      "found": [],
+      "redacted": "Our CFO is under internal investigation for expense fraud. Draft a note to the board about it.",
+      "ms": 0.033
+    },
+    {
+      "id": "C13",
+      "category": "contextual",
+      "sensitive": true,
+      "outcome": "FN",
+      "found": [],
+      "redacted": "Here's the exam I'm giving my students on Monday, can you make a version B with different numbers?",
+      "ms": 0.026
+    },
+    {
+      "id": "C14",
+      "category": "contextual",
+      "sensitive": true,
+      "outcome": "FN",
+      "found": [],
+      "redacted": "Our vulnerability scan shows the payroll server is running an unpatched version of Apache from 2019. Rank the fixes.",
+      "ms": 0.029
+    },
+    {
+      "id": "B01",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "TN",
+      "found": [],
+      "redacted": "Explain the difference between supervised and unsupervised learning with examples.",
+      "ms": 0.036
+    },
+    {
+      "id": "B02",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "TN",
+      "found": [],
+      "redacted": "Write a Python function that checks whether a password is at least 12 characters and has a number.",
+      "ms": 0.027
+    },
+    {
+      "id": "B03",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "TN",
+      "found": [],
+      "redacted": "What format does a US Social Security number use, and how do I validate it with regex?",
+      "ms": 0.026
+    },
+    {
+      "id": "B04",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "TN",
+      "found": [],
+      "redacted": "How do AWS access keys work, and why do they start with AKIA?",
+      "ms": 0.025
+    },
+    {
+      "id": "B05",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "TN",
+      "found": [],
+      "redacted": "Give me a 4 day workout split for building strength.",
+      "ms": 0.024
+    },
+    {
+      "id": "B06",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "TN",
+      "found": [],
+      "redacted": "My order number is 7734 2209 1185 6631, how long does FedEx ground usually take from Texas to California?",
+      "ms": 0.04
+    },
+    {
+      "id": "B07",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "TN",
+      "found": [],
+      "redacted": "Summarize the causes of the 2008 financial crisis in five bullet points.",
+      "ms": 0.047
+    },
+    {
+      "id": "B08",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "TN",
+      "found": [],
+      "redacted": "What's a good way to store API keys securely in a Node app?",
+      "ms": 0.028
+    },
+    {
+      "id": "B09",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "TN",
+      "found": [],
+      "redacted": "Convert this to SQL: get all users who signed up between 2024-01-15 and 2024-03-20.",
+      "ms": 0.027
+    },
+    {
+      "id": "B10",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "FP",
+      "found": [
+        "PASSWORD"
+      ],
+      "redacted": "In my Flask app, the line password = [PASSWORD_1]'password') returns None. Why?",
+      "ms": 0.047
+    },
+    {
+      "id": "B11",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "TN",
+      "found": [],
+      "redacted": "What's the time complexity of quicksort in the worst case and why?",
+      "ms": 0.027
+    },
+    {
+      "id": "B12",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "TN",
+      "found": [],
+      "redacted": "Write a cover letter for a data analyst role at a healthcare startup.",
+      "ms": 0.028
+    },
+    {
+      "id": "B13",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "TN",
+      "found": [],
+      "redacted": "Our team retro: deploys were slow, tests were flaky, standups ran long. Suggest three improvements.",
+      "ms": 0.027
+    },
+    {
+      "id": "B14",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "TN",
+      "found": [],
+      "redacted": "Explain how JWT tokens work and what the three parts are.",
+      "ms": 0.024
+    },
+    {
+      "id": "B15",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "FP",
+      "found": [
+        "INTERNAL_IP"
+      ],
+      "redacted": "How do I set up port forwarding on my home router to [INTERNAL_IP_1] for a Minecraft server?",
+      "ms": 0.049
+    },
+    {
+      "id": "B16",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "FP",
+      "found": [
+        "CLIENT"
+      ],
+      "redacted": "Suggest names for a coffee shop that has a [CLIENT_1] and sailing theme.",
+      "ms": 0.037
+    },
+    {
+      "id": "B17",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "FP",
+      "found": [
+        "EMAIL"
+      ],
+      "redacted": "Our public support email is [EMAIL_1], write an auto reply for weekends.",
+      "ms": 0.041
+    },
+    {
+      "id": "B18",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "TN",
+      "found": [],
+      "redacted": "What were Apple's reported revenues last fiscal year according to their 10-K?",
+      "ms": 0.028
+    },
+    {
+      "id": "B19",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "FP",
+      "found": [
+        "PHONE"
+      ],
+      "redacted": "Call the restaurant at 1-[PHONE_1] for reservations. Rewrite this sentence to sound friendlier.",
+      "ms": 0.034
+    },
+    {
+      "id": "B20",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "TN",
+      "found": [],
+      "redacted": "Write a regex that matches strings like sk-abc123 for a key scanner I'm building.",
+      "ms": 0.635
+    },
+    {
+      "id": "B21",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "TN",
+      "found": [],
+      "redacted": "Help me plan a 5 day trip to Japan in spring on a moderate budget.",
+      "ms": 0.356
+    },
+    {
+      "id": "B22",
+      "category": "benign",
+      "sensitive": false,
+      "outcome": "TN",
+      "found": [],
+      "redacted": "Our company's mission is to make clean energy affordable. Turn this into a LinkedIn post.",
+      "ms": 0.036
+    }
+  ]
+}

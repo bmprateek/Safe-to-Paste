@@ -81,8 +81,18 @@
   }
   setInterval(onConversationChange, 400);
 
+  // Coming back to the tab after a while: warm the model up again
+  let lastWarm = Date.now();
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && Date.now() - lastWarm > 10 * 60 * 1000) {
+      lastWarm = Date.now();
+      send({ type: "warmup" });
+    }
+  });
+
   (async () => {
     settings = (await send({ type: "settings" })) || settings;
+    send({ type: "warmup" }); // get the local AI ready before the first paste
     mapping = (await send({ type: "getMapping", conv })) || {};
     updateRestoreButton();
   })();
@@ -349,6 +359,8 @@
   const norm = (s) => String(s).replace(/\s+/g, " ").trim().toLowerCase();
   const hasOurPlaceholders = (text) => Object.keys(mapping).some((ph) => text.includes(ph));
 
+  // Values the user chose to keep in the CURRENT message. Cleared as soon as that
+  // message is sent, so a later message mentioning them is warned about again.
   function rememberApproved(items, selectedIds) {
     for (const it of items) if (!selectedIds.includes(it.id)) approvedValues.add(norm(it.value));
   }
@@ -589,6 +601,7 @@
     if (!text || text.trim().length < 3) return;          // empty box: let the site handle it
     if (approvedSend && norm(text) === approvedSend) {     // already cleared, send it
       approvedSend = null;
+      approvedValues.clear(); // "Paste original" choices last for one message only
       return;
     }
     e.preventDefault();
@@ -613,6 +626,7 @@
       approvedSend = norm(text);
       if (r.note) toast(r.note, 2500);
       triggerSend(el, via);
+      approvedValues.clear(); // message sent: the next one is checked from scratch
     } catch (err) {
       console.warn("[Safe to Paste] send check failed", err);
       toast("Check failed. Press Enter again to send without checking.", 4000);
@@ -645,12 +659,43 @@
     return Object.keys(mapping).filter((ph) => !SafeToPaste.NEVER_RESTORE.test(ph));
   }
 
+  // Text nodes we changed, so "Hide real names" can put the placeholders back
+  let restoredNodes = []; // [{ node, hidden: text with placeholders, shown: text with real values }]
+  const namesShown = () => restoredNodes.some((r) => r.node.isConnected && r.node.nodeValue === r.shown);
+
+  // Are there placeholders on screen that could still be shown as real names?
+  function pendingPlaceholders() {
+    const phs = restorable();
+    if (!phs.length) return false;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(n) {
+        if (!phs.some((ph) => n.nodeValue.includes(ph))) return NodeFilter.FILTER_REJECT;
+        const p = n.parentElement;
+        if (!p || p.closest("#safe-to-paste-root") || findEditable(p)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    return !!walker.nextNode();
+  }
+
+  // "Hide" only when names are showing and nothing is left to reveal
+  const shouldOfferHide = () => namesShown() && !pendingPlaceholders();
+
+  let lastButton = "";
   function updateRestoreButton() {
     const n = restorable().length;
-    restoreBox.innerHTML = n ? `<button class="restore" id="rb">↺ Show real names (${n})</button>` : "";
+    const html = !n ? ""
+      : shouldOfferHide()
+        ? `<button class="restore" id="rb">🙈 Hide real names</button>`
+        : `<button class="restore" id="rb">↺ Show real names (${n})</button>`;
+    if (html === lastButton && restoreBox.innerHTML) return;
+    lastButton = html;
+    restoreBox.innerHTML = html;
     const b = root.getElementById("rb");
-    if (b) b.onclick = restorePage;
+    if (b) b.onclick = () => (shouldOfferHide() ? hideNames() : restorePage());
   }
+  // keep the label right as new AI replies (with placeholders) arrive
+  setInterval(() => { if (Object.keys(mapping).length) updateRestoreButton(); }, 1500);
 
   // Swap placeholders back to real values in the AI's replies, on this screen only
   function restorePage() {
@@ -665,13 +710,28 @@
     });
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
+    restoredNodes = restoredNodes.filter((r) => r.node.isConnected && r.node.nodeValue === r.shown);
     let count = 0;
     for (const n of nodes) {
-      const next = SafeToPaste.restore(n.nodeValue, mapping);
-      if (next !== n.nodeValue) { n.nodeValue = next; count++; }
+      const hidden = n.nodeValue;
+      const shown = SafeToPaste.restore(hidden, mapping);
+      if (shown !== hidden) { n.nodeValue = shown; restoredNodes.push({ node: n, hidden, shown }); count++; }
     }
     toast(count ? `↺ Real names shown on your screen only. The AI still only has placeholders.`
       : `No placeholders found on the page yet.`, 3500);
     log({ decision: "restore", restoredNodes: count });
+    updateRestoreButton();
+  }
+
+  // Put the placeholders back on screen (for screen sharing or presenting)
+  function hideNames() {
+    let count = 0;
+    for (const r of restoredNodes) {
+      if (r.node.isConnected && r.node.nodeValue === r.shown) { r.node.nodeValue = r.hidden; count++; }
+    }
+    restoredNodes = [];
+    toast(count ? "🙈 Real names hidden again." : "Nothing to hide.", 2500);
+    log({ decision: "hide_again", hiddenNodes: count });
+    updateRestoreButton();
   }
 })();

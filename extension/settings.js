@@ -10,7 +10,7 @@ const STP_DEFAULTS = {
   useLLM: true,
   model: "llama3.2:3b",
   threshold: 0.5,
-  llmTimeoutMs: 8000,
+  llmTimeoutMs: 12000,
   logDecisions: true,
   checkOnSend: true,
 };

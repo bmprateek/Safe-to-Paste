@@ -38,6 +38,15 @@ function ssnValid(match) {
   return area !== "000" && area !== "666" && area[0] !== "9";
 }
 
+// Build the pattern for one keyword: its letters and digits in order, with an
+// optional separator (space, dash, dot, underscore) allowed between any two.
+function keywordRegex(term) {
+  const chars = [...String(term).replace(/[\s\-_.]+/g, "")];
+  if (chars.length < 2) return null;
+  const body = chars.map(escapeRegex).join("[\\s\\-_.]?");
+  return new RegExp(`(?<![A-Za-z0-9])${body}(?![A-Za-z0-9])`, "gi");
+}
+
 function escapeRegex(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -99,13 +108,37 @@ function scan(text, options = {}) {
     }
   }
 
-  // Custom keywords: whole word, case insensitive
+  // Custom keywords: whole word, case insensitive, and spaces, dashes, dots or
+  // underscores between letters don't matter, so "Northwind" also matches
+  // "north wind", "North-Wind" and "NORTH_WIND".
   for (const kw of options.keywords || []) {
-    const re = new RegExp(`\\b${escapeRegex(kw.term)}\\b`, "gi");
+    const re = keywordRegex(kw.term);
+    if (!re) continue;
     let m;
+    const exact = String(kw.term).toLowerCase();
     while ((m = re.exec(text)) !== null) {
+      // "soft": matched only thanks to an added space or dash ("north wind" for
+      // Northwind). Could be an ordinary phrase, so the local AI may overrule it.
+      const soft = m[0].toLowerCase() !== exact;
       findings.push({ type: kw.type || "KEYWORD", value: m[0], start: m.index,
-        end: m.index + m[0].length, action: "placeholder" });
+        end: m.index + m[0].length, action: "placeholder", soft });
+    }
+  }
+
+  // Names from email addresses: "sarah.kim@gmail.com" means "Sarah Kim" is a
+  // person, so flag that full name wherever it appears in the text. Works without
+  // the AI. Marked soft so the AI can clear it together with a public address.
+  for (const e of findings.filter((f) => f.type === "EMAIL")) {
+    const parts = e.value.split("@")[0].split(/[._-]+/).map((p) => p.replace(/\d+/g, "")).filter((p) => p.length >= 2);
+    if (parts.length < 2) continue; // "mchen@" or "support@": can't tell a name
+    const [first, last] = [parts[0], parts[parts.length - 1]];
+    for (const [a, b] of [[first, last], [last, first]]) {
+      const re = new RegExp(`(?<![A-Za-z])${escapeRegex(a)}\\s+${escapeRegex(b)}(?![A-Za-z])`, "gi");
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        findings.push({ type: "PERSONAL", value: m[0], start: m.index, end: m.index + m[0].length,
+          action: "placeholder", soft: true });
+      }
     }
   }
 
@@ -174,7 +207,9 @@ function applyRedaction(text, findingsIn, existing = {}) {
     const v = f.value.toLowerCase();
     const ph = f.placeholder || byValue[v] || nextFree(f.type);
     byValue[v] = ph;
-    mapping[ph] = f.value;
+    // keep the first spelling seen ("Maria Gonzales", not a later "maria gonzales"),
+    // unless the user picked a placeholder that already meant something else
+    if (!(ph in mapping) || (f.placeholder && String(mapping[ph]).toLowerCase() !== v)) mapping[ph] = f.value;
     assignments.push({ start: f.start, end: f.end, placeholder: ph });
     out += text.slice(cursor, f.start) + ph;
     cursor = f.end;

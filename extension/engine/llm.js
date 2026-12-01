@@ -147,7 +147,7 @@ async function checkWithLLM(text, options = {}) {
       body: JSON.stringify({
         model,
         stream: false,
-        keep_alive: "30m", // keep the model in memory so only the first call is slow
+        keep_alive: "60m", // keep the model in memory so only the first call is slow
         format: version === "v1" ? SCHEMA_V1 : SCHEMA_V2,
         options: { temperature: 0 }, // same input gives the same answer
         messages,
@@ -188,8 +188,9 @@ function normalize(parsed, text, version) {
 }
 
 // Rule types that are "soft": often harmless in context (public emails,
-// toll free numbers, home IPs). Credentials, SSNs and cards are never vetoed:
-// letting the AI cancel a real password is too risky for a security tool.
+// toll free numbers, home IPs). Client names matched only through an added
+// space or dash ("north wind") are also soft (finding.soft). Credentials, SSNs
+// and cards are never vetoed: letting the AI cancel a real password is too risky.
 const SOFT_TYPES = new Set(["EMAIL", "PHONE", "INTERNAL_IP"]);
 
 /**
@@ -203,7 +204,7 @@ function hybridDecision(ruleFindings, llmResult, threshold = 0.5, opts = {}) {
   let ruleFlag = ruleFindings.length > 0;
   let vetoed = false;
   if (opts.veto && ruleFlag && !llmResult.error) {
-    const allSoft = ruleFindings.every((f) => SOFT_TYPES.has(f.type));
+    const allSoft = ruleFindings.every((f) => SOFT_TYPES.has(f.type) || f.soft);
     if (allSoft && !llmResult.sensitive && llmResult.confidence <= (opts.vetoMax ?? 0.2)) {
       ruleFlag = false;
       vetoed = true;

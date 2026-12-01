@@ -47,7 +47,7 @@ $("test").onclick = async () => {
 
 async function showSummary() {
   const { events = [] } = await chrome.storage.local.get("events");
-  const pastes = events.filter((e) => !["restore", "replace_ok", "replace_failed"].includes(e.decision));
+  const pastes = events.filter((e) => !["restore", "hide_again", "replace_ok", "replace_failed"].includes(e.decision));
   const typed = pastes.filter((e) => e.kind === "send");
   const count = (d) => pastes.filter((e) => e.decision === d).length;
   const warned = pastes.filter((e) => e.decision !== "auto_safe");

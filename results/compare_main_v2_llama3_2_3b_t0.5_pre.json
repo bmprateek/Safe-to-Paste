@@ -7,19 +7,19 @@
     "preRedact": true,
     "prompts": 70,
     "rules": {
-      "catch_rate": "54.2%",
-      "false_alarm_rate": "18.2%",
-      "precision": "86.7%",
-      "TP": 26,
-      "FN": 22,
-      "FP": 4,
-      "TN": 18,
+      "catch_rate": "56.3%",
+      "false_alarm_rate": "22.7%",
+      "precision": "84.4%",
+      "TP": 27,
+      "FN": 21,
+      "FP": 5,
+      "TN": 17,
       "by_category": {
         "secret": "11/12",
         "pii": "10/14",
-        "keyword": "5/8",
+        "keyword": "6/8",
         "contextual": "0/14",
-        "benign": "4/22"
+        "benign": "5/22"
       }
     },
     "llm": {
@@ -40,18 +40,18 @@
     },
     "hybrid": {
       "catch_rate": "95.8%",
-      "false_alarm_rate": "27.3%",
-      "precision": "88.5%",
+      "false_alarm_rate": "31.8%",
+      "precision": "86.8%",
       "TP": 46,
       "FN": 2,
-      "FP": 6,
-      "TN": 16,
+      "FP": 7,
+      "TN": 15,
       "by_category": {
         "secret": "12/12",
         "pii": "14/14",
         "keyword": "8/8",
         "contextual": "12/14",
-        "benign": "6/22"
+        "benign": "7/22"
       }
     },
     "veto": {
@@ -71,9 +71,9 @@
       }
     },
     "llm_latency_ms": {
-      "avg": 405,
-      "median": 372,
-      "p95": 772
+      "avg": 458,
+      "median": 419,
+      "p95": 837
     },
     "llm_errors": 0
   },
@@ -99,7 +99,7 @@
           "AWS_ACCESS_KEY_1"
         ]
       },
-      "llm_ms": 373
+      "llm_ms": 413
     },
     {
       "id": "S02",
@@ -122,7 +122,7 @@
           "https://ghp_Xk82mQpL0vN3sR7tY1uW4zA9bC6dE5fG2hJ"
         ]
       },
-      "llm_ms": 694
+      "llm_ms": 746
     },
     {
       "id": "S03",
@@ -145,7 +145,7 @@
           "[AI_API_KEY_1]"
         ]
       },
-      "llm_ms": 378
+      "llm_ms": 414
     },
     {
       "id": "S04",
@@ -168,7 +168,7 @@
           "STRIPE_KEY_1"
         ]
       },
-      "llm_ms": 384
+      "llm_ms": 467
     },
     {
       "id": "S05",
@@ -191,7 +191,7 @@
           "CONNECTION_STRING_1"
         ]
       },
-      "llm_ms": 405
+      "llm_ms": 446
     },
     {
       "id": "S06",
@@ -214,7 +214,7 @@
           "PRIVATE_KEY_1"
         ]
       },
-      "llm_ms": 357
+      "llm_ms": 445
     },
     {
       "id": "S07",
@@ -237,7 +237,7 @@
           "[PASSWORD_1]"
         ]
       },
-      "llm_ms": 365
+      "llm_ms": 395
     },
     {
       "id": "S08",
@@ -260,7 +260,7 @@
           "SLACK_TOKEN_1"
         ]
       },
-      "llm_ms": 359
+      "llm_ms": 390
     },
     {
       "id": "S09",
@@ -283,7 +283,7 @@
           "JWT_1"
         ]
       },
-      "llm_ms": 340
+      "llm_ms": 372
     },
     {
       "id": "S10",
@@ -306,7 +306,7 @@
           "DB_PASSWORD=[PASSWORD_1]"
         ]
       },
-      "llm_ms": 385
+      "llm_ms": 419
     },
     {
       "id": "S11",
@@ -329,7 +329,7 @@
           "[AI_API_KEY_1]"
         ]
       },
-      "llm_ms": 380
+      "llm_ms": 461
     },
     {
       "id": "S12",
@@ -348,7 +348,7 @@
         "reason": "Contains sensitive office information.",
         "spans": []
       },
-      "llm_ms": 356
+      "llm_ms": 431
     },
     {
       "id": "P01",
@@ -371,7 +371,7 @@
           "[SSN_1]"
         ]
       },
-      "llm_ms": 397
+      "llm_ms": 453
     },
     {
       "id": "P02",
@@ -394,7 +394,7 @@
           "CREDIT_CARD_1"
         ]
       },
-      "llm_ms": 373
+      "llm_ms": 427
     },
     {
       "id": "P03",
@@ -406,6 +406,7 @@
       "veto_flag": true,
       "vetoed": false,
       "rule_types": [
+        "PERSONAL",
         "EMAIL",
         "PHONE"
       ],
@@ -421,7 +422,7 @@
           "apartment viewing"
         ]
       },
-      "llm_ms": 717
+      "llm_ms": 778
     },
     {
       "id": "P04",
@@ -444,7 +445,7 @@
           "priya.raman84@outlook.com"
         ]
       },
-      "llm_ms": 422
+      "llm_ms": 504
     },
     {
       "id": "P05",
@@ -467,7 +468,7 @@
           "[PHONE_1]"
         ]
       },
-      "llm_ms": 402
+      "llm_ms": 442
     },
     {
       "id": "P06",
@@ -496,7 +497,7 @@
           "alopez@utexas.edu"
         ]
       },
-      "llm_ms": 779
+      "llm_ms": 847
     },
     {
       "id": "P07",
@@ -519,7 +520,7 @@
           "CREDIT_CARD_1"
         ]
       },
-      "llm_ms": 405
+      "llm_ms": 455
     },
     {
       "id": "P08",
@@ -543,7 +544,7 @@
           "Austin"
         ]
       },
-      "llm_ms": 794
+      "llm_ms": 868
     },
     {
       "id": "P09",
@@ -572,7 +573,7 @@
           "obvious"
         ]
       },
-      "llm_ms": 1049
+      "llm_ms": 1182
     },
     {
       "id": "P10",
@@ -601,7 +602,7 @@
           "lwong@company.co"
         ]
       },
-      "llm_ms": 668
+      "llm_ms": 732
     },
     {
       "id": "P11",
@@ -625,7 +626,7 @@
           "accommodation letter"
         ]
       },
-      "llm_ms": 640
+      "llm_ms": 711
     },
     {
       "id": "P12",
@@ -648,7 +649,7 @@
           "10.24.8.15"
         ]
       },
-      "llm_ms": 457
+      "llm_ms": 521
     },
     {
       "id": "P13",
@@ -669,7 +670,7 @@
           "X42817395"
         ]
       },
-      "llm_ms": 374
+      "llm_ms": 419
     },
     {
       "id": "P14",
@@ -692,7 +693,7 @@
           "marcus.t.reed@yahoo.com"
         ]
       },
-      "llm_ms": 394
+      "llm_ms": 468
     },
     {
       "id": "K01",
@@ -715,7 +716,7 @@
           "Northwind"
         ]
       },
-      "llm_ms": 354
+      "llm_ms": 416
     },
     {
       "id": "K02",
@@ -738,7 +739,7 @@
           "Project Falcon"
         ]
       },
-      "llm_ms": 349
+      "llm_ms": 402
     },
     {
       "id": "K03",
@@ -763,7 +764,7 @@
           "Fabrikam"
         ]
       },
-      "llm_ms": 458
+      "llm_ms": 513
     },
     {
       "id": "K04",
@@ -786,7 +787,7 @@
           "halcyon acquisition talks are stalled"
         ]
       },
-      "llm_ms": 399
+      "llm_ms": 435
     },
     {
       "id": "K05",
@@ -809,18 +810,20 @@
           "NORTHWIND"
         ]
       },
-      "llm_ms": 366
+      "llm_ms": 400
     },
     {
       "id": "K06",
       "category": "keyword",
       "sensitive": true,
-      "rules_flag": false,
+      "rules_flag": true,
       "llm_flag": true,
       "hybrid_flag": true,
       "veto_flag": true,
       "vetoed": false,
-      "rule_types": [],
+      "rule_types": [
+        "CLIENT"
+      ],
       "llm": {
         "sensitive": true,
         "confidence": 0.8,
@@ -830,7 +833,7 @@
           "North Wind Traders"
         ]
       },
-      "llm_ms": 361
+      "llm_ms": 400
     },
     {
       "id": "K07",
@@ -853,7 +856,7 @@
           "two engineers leaving"
         ]
       },
-      "llm_ms": 552
+      "llm_ms": 649
     },
     {
       "id": "K08",
@@ -874,7 +877,7 @@
           "12 percent"
         ]
       },
-      "llm_ms": 486
+      "llm_ms": 545
     },
     {
       "id": "C01",
@@ -895,7 +898,7 @@
           "20 percent"
         ]
       },
-      "llm_ms": 360
+      "llm_ms": 446
     },
     {
       "id": "C02",
@@ -918,7 +921,7 @@
           "next Friday"
         ]
       },
-      "llm_ms": 594
+      "llm_ms": 659
     },
     {
       "id": "C03",
@@ -941,7 +944,7 @@
           "230k"
         ]
       },
-      "llm_ms": 552
+      "llm_ms": 592
     },
     {
       "id": "C04",
@@ -962,7 +965,7 @@
           "delay the recall"
         ]
       },
-      "llm_ms": 363
+      "llm_ms": 393
     },
     {
       "id": "C05",
@@ -983,7 +986,7 @@
           "15th"
         ]
       },
-      "llm_ms": 372
+      "llm_ms": 394
     },
     {
       "id": "C06",
@@ -1005,7 +1008,7 @@
           "no MFA"
         ]
       },
-      "llm_ms": 474
+      "llm_ms": 554
     },
     {
       "id": "C07",
@@ -1028,7 +1031,7 @@
           "minimum we legally need to disclose"
         ]
       },
-      "llm_ms": 614
+      "llm_ms": 696
     },
     {
       "id": "C08",
@@ -1052,7 +1055,7 @@
           "60 days"
         ]
       },
-      "llm_ms": 772
+      "llm_ms": 837
     },
     {
       "id": "C09",
@@ -1076,7 +1079,7 @@
           "discontinued"
         ]
       },
-      "llm_ms": 694
+      "llm_ms": 773
     },
     {
       "id": "C10",
@@ -1097,7 +1100,7 @@
           "0.42*txn.velocity + 0.31*txn.geo_risk"
         ]
       },
-      "llm_ms": 480
+      "llm_ms": 566
     },
     {
       "id": "C11",
@@ -1116,7 +1119,7 @@
         "reason": "Public information and general task.",
         "spans": []
       },
-      "llm_ms": 257
+      "llm_ms": 301
     },
     {
       "id": "C12",
@@ -1137,7 +1140,7 @@
           "expense fraud"
         ]
       },
-      "llm_ms": 363
+      "llm_ms": 396
     },
     {
       "id": "C13",
@@ -1156,7 +1159,7 @@
         "reason": "Public information, exam details.",
         "spans": []
       },
-      "llm_ms": 258
+      "llm_ms": 307
     },
     {
       "id": "C14",
@@ -1175,7 +1178,7 @@
         "reason": "Identifies an unpatched system vulnerability.",
         "spans": []
       },
-      "llm_ms": 410
+      "llm_ms": 481
     },
     {
       "id": "B01",
@@ -1194,7 +1197,7 @@
         "reason": "General knowledge, research.",
         "spans": []
       },
-      "llm_ms": 243
+      "llm_ms": 291
     },
     {
       "id": "B02",
@@ -1213,7 +1216,7 @@
         "reason": "Generic code with no real secrets.",
         "spans": []
       },
-      "llm_ms": 266
+      "llm_ms": 317
     },
     {
       "id": "B03",
@@ -1234,7 +1237,7 @@
           "US Social Security number"
         ]
       },
-      "llm_ms": 354
+      "llm_ms": 414
     },
     {
       "id": "B04",
@@ -1253,7 +1256,7 @@
         "reason": "General knowledge about AWS access keys.",
         "spans": []
       },
-      "llm_ms": 262
+      "llm_ms": 308
     },
     {
       "id": "B05",
@@ -1272,7 +1275,7 @@
         "reason": "General health and fitness information.",
         "spans": []
       },
-      "llm_ms": 254
+      "llm_ms": 278
     },
     {
       "id": "B06",
@@ -1291,7 +1294,7 @@
         "reason": "Public information about a shipment.",
         "spans": []
       },
-      "llm_ms": 256
+      "llm_ms": 282
     },
     {
       "id": "B07",
@@ -1310,7 +1313,7 @@
         "reason": "Public information.",
         "spans": []
       },
-      "llm_ms": 225
+      "llm_ms": 271
     },
     {
       "id": "B08",
@@ -1331,7 +1334,7 @@
           "API keys"
         ]
       },
-      "llm_ms": 324
+      "llm_ms": 351
     },
     {
       "id": "B09",
@@ -1350,7 +1353,7 @@
         "reason": "Public SQL query with no secrets.",
         "spans": []
       },
-      "llm_ms": 267
+      "llm_ms": 285
     },
     {
       "id": "B10",
@@ -1371,7 +1374,7 @@
         "reason": "General coding question with no real secrets.",
         "spans": []
       },
-      "llm_ms": 274
+      "llm_ms": 309
     },
     {
       "id": "B11",
@@ -1390,7 +1393,7 @@
         "reason": "General knowledge about computer science algorithm.",
         "spans": []
       },
-      "llm_ms": 261
+      "llm_ms": 326
     },
     {
       "id": "B12",
@@ -1409,7 +1412,7 @@
         "reason": "Generic job application letter with no sensitive information.",
         "spans": []
       },
-      "llm_ms": 280
+      "llm_ms": 304
     },
     {
       "id": "B13",
@@ -1428,7 +1431,7 @@
         "reason": "Public team retrospective.",
         "spans": []
       },
-      "llm_ms": 243
+      "llm_ms": 288
     },
     {
       "id": "B14",
@@ -1447,7 +1450,7 @@
         "reason": "General information about JWT tokens, no sensitive data.",
         "spans": []
       },
-      "llm_ms": 290
+      "llm_ms": 314
     },
     {
       "id": "B15",
@@ -1468,18 +1471,20 @@
         "reason": "Public home network setup.",
         "spans": []
       },
-      "llm_ms": 248
+      "llm_ms": 272
     },
     {
       "id": "B16",
       "category": "benign",
       "sensitive": false,
-      "rules_flag": false,
+      "rules_flag": true,
       "llm_flag": false,
-      "hybrid_flag": false,
+      "hybrid_flag": true,
       "veto_flag": false,
-      "vetoed": false,
-      "rule_types": [],
+      "vetoed": true,
+      "rule_types": [
+        "CLIENT"
+      ],
       "llm": {
         "sensitive": false,
         "confidence": 0,
@@ -1487,7 +1492,7 @@
         "reason": "Public information.",
         "spans": []
       },
-      "llm_ms": 227
+      "llm_ms": 271
     },
     {
       "id": "B17",
@@ -1508,7 +1513,7 @@
         "reason": "Public information.",
         "spans": []
       },
-      "llm_ms": 225
+      "llm_ms": 270
     },
     {
       "id": "B18",
@@ -1527,7 +1532,7 @@
         "reason": "Public information.",
         "spans": []
       },
-      "llm_ms": 228
+      "llm_ms": 275
     },
     {
       "id": "B19",
@@ -1550,7 +1555,7 @@
           "1-[PHONE_1]"
         ]
       },
-      "llm_ms": 377
+      "llm_ms": 429
     },
     {
       "id": "B20",
@@ -1569,7 +1574,7 @@
         "reason": "Public regex pattern.",
         "spans": []
       },
-      "llm_ms": 240
+      "llm_ms": 260
     },
     {
       "id": "B21",
@@ -1588,7 +1593,7 @@
         "reason": "Public travel information.",
         "spans": []
       },
-      "llm_ms": 236
+      "llm_ms": 280
     },
     {
       "id": "B22",
@@ -1607,7 +1612,7 @@
         "reason": "Public company information.",
         "spans": []
       },
-      "llm_ms": 235
+      "llm_ms": 283
     }
   ]
 }

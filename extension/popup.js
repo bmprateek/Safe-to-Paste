@@ -2,7 +2,7 @@
   document.getElementById("opts").onclick = (e) => { e.preventDefault(); chrome.runtime.openOptionsPage(); };
 
   const { events = [] } = await chrome.storage.local.get("events");
-  const pastes = events.filter((e) => !["restore", "replace_ok", "replace_failed"].includes(e.decision));
+  const pastes = events.filter((e) => !["restore", "hide_again", "replace_ok", "replace_failed"].includes(e.decision));
   document.getElementById("s1").textContent = pastes.length;
   document.getElementById("s2").textContent = pastes.filter((e) => e.decision !== "auto_safe").length;
   document.getElementById("s3").textContent = pastes.filter((e) => e.decision === "redacted").length;

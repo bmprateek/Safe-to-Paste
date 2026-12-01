@@ -50,12 +50,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         const items = findings.map((f, i) => ({ ...f, id: i, source: "rule", selected: true, note: "" }));
         return sendResponse({ flagged: items.length > 0, items, reason: "", llmUsed: false, ms: { rules: 0, llm: 0 } });
       }
-      const result = await withTimeout(STP_Pipeline.analyze(msg.text, opts), settings.llmTimeoutMs);
+      // at least 12 s: older saved settings may still hold the old 8 s value
+      const timeoutMs = Math.max(settings.llmTimeoutMs || 0, 12000);
+      const result = await withTimeout(STP_Pipeline.analyze(msg.text, opts), timeoutMs);
       if (result.timeout) {
         const findings = SafeToPaste.scan(msg.text, opts);
         const items = findings.map((f, i) => ({ ...f, id: i, source: "rule", selected: true, note: "" }));
         return sendResponse({ flagged: items.length > 0, items, reason: "", llmUsed: false, timedOut: true,
-          ms: { rules: 0, llm: settings.llmTimeoutMs } });
+          ms: { rules: 0, llm: timeoutMs } });
       }
       return sendResponse(result);
     }
@@ -100,6 +102,18 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     }
 
     if (msg.type === "status") return sendResponse(await ollamaStatus(settings.model));
+
+    // Load the model into memory ahead of time, so the first real check isn't slow
+    // (the first answer after Ollama has been idle can take 5 to 30 seconds).
+    if (msg.type === "warmup") {
+      if (!settings.useLLM) return sendResponse(false);
+      fetch("http://localhost:11434/api/chat", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ model: settings.model, stream: false, keep_alive: "60m",
+          messages: [{ role: "user", content: "hi" }], options: { num_predict: 1 } }),
+      }).catch(() => {});
+      return sendResponse(true);
+    }
   })();
   return true; // keep the message channel open for the async reply
 });

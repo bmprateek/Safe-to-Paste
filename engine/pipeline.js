@@ -129,6 +129,11 @@ async function analyze(text, options = {}) {
       }
       for (const start of allOccurrences(text, s.value)) {
         const end = start + s.value.length;
+        // The AI found a longer name around a pattern match ("North Wind Traders"
+        // around "North Wind"): keep the longer one so nothing is left visible
+        const inside = items.filter((it) => it.source === "rule" && it.start >= start && it.end <= end &&
+          (it.end - it.start) < (end - start) && (it.type === "CLIENT" || it.type === "PROJECT") && policy.type === it.type);
+        if (inside.length && selected) for (const it of inside) items.splice(items.indexOf(it), 1);
         if (items.some((it) => start < it.end && it.start < end)) continue;
         items.push({ type: policy.type, value: text.slice(start, end), start, end,
           action: selected ? "placeholder" : "warn", source: "llm", selected, note });
